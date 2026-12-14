@@ -1,5 +1,9 @@
 # Museum.Studio
 
+**→ [boing.land/museum-studio](https://boing.land/museum-studio/)** · pictures, the five website designs and the setup guide, step by step
+
+A collector asks about a painting you sent to a gallery last spring. Is it still there? What price did you give them? Where is the photograph? Museum.Studio keeps those details with the painting, and the same record puts it on your website, in a private selection for a collector and on the invoice when it sells.
+
 Free studio software for artists. One calm place for your artwork records, images, prices, collectors, sales, paperwork, lookbooks and your own website.
 
 You run it yourself, on your own web hosting. Your records stay with you. No plans, no fees, no commission.
@@ -82,3 +86,7 @@ There is no support desk. Museum.Studio is given away as it is. Your own AI is a
 ## License
 
 Copyright (c) 2026 boing.land. [PolyForm Noncommercial License 1.0.0](LICENSE), with one added permission: artists may use Museum.Studio free of charge to show and sell their own artwork.
+
+---
+
+Made at [boing.land](https://boing.land). Real software by one person.
