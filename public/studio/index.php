@@ -556,8 +556,9 @@ function setup_connect_database(array &$database): PDO
         $retry = ['host' => '127.0.0.1'] + $database;
         try {
             $pdo = db($retry);
-        } catch (PDOException) {
-            throw $error;
+        } catch (PDOException $second) {
+            // The retry reached the server: its answer (wrong password, wrong name) is the true one.
+            throw in_array(setup_database_error_code($second), [2002, 2003, 2005], true) ? $error : $second;
         }
         $database = $retry;
         return $pdo;
