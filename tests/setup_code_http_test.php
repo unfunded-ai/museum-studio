@@ -24,7 +24,7 @@ $server->exec("DROP DATABASE IF EXISTS `$database`");
 $server->exec("CREATE DATABASE `$database` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
 $user = 'setup_code_t';
 $password = 'Setup-code-' . bin2hex(random_bytes(6));
-foreach (['localhost', '127.0.0.1'] as $from) {
+foreach (['localhost', '127.0.0.1', '%'] as $from) {
     $server->exec("DROP USER IF EXISTS '$user'@'$from'");
     $server->exec("CREATE USER '$user'@'$from' IDENTIFIED BY '$password'");
     $server->exec("GRANT ALL ON `$database`.* TO '$user'@'$from'");
@@ -44,7 +44,7 @@ $process = proc_open([PHP_BINARY, '-d', 'display_errors=0', '-d', 'log_errors=1'
     [0 => ['pipe', 'r'], 1 => ['file', '/dev/null', 'a'], 2 => ['file', '/dev/null', 'a']], $pipes, $copy);
 register_shutdown_function(static function () use ($process, $server, $database, $copy, $log): void {
     @proc_terminate($process);
-    try { $server->exec("DROP DATABASE IF EXISTS `$database`"); foreach (['localhost', '127.0.0.1'] as $from) $server->exec("DROP USER IF EXISTS 'setup_code_t'@'$from'"); } catch (Throwable) {}
+    try { $server->exec("DROP DATABASE IF EXISTS `$database`"); foreach (['localhost', '127.0.0.1', '%'] as $from) $server->exec("DROP USER IF EXISTS 'setup_code_t'@'$from'"); } catch (Throwable) {}
     $items = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($copy, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($items as $item) { $item->isDir() ? @rmdir($item->getPathname()) : @unlink($item->getPathname()); }
     @rmdir($copy);
@@ -157,7 +157,7 @@ unlink($codeFile);
 // (e) An invalid time zone is ignored: a second fresh copy of the same site, new database.
 $server->exec("DROP DATABASE IF EXISTS `$database`");
 $server->exec("CREATE DATABASE `$database` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-foreach (['localhost', '127.0.0.1'] as $from) $server->exec("GRANT ALL ON `$database`.* TO '$user'@'$from'");
+foreach (['localhost', '127.0.0.1', '%'] as $from) $server->exec("GRANT ALL ON `$database`.* TO '$user'@'$from'");
 unlink($config);
 $cookies = [];
 $request('/studio/?page=setup');

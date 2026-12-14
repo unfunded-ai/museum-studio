@@ -11,4 +11,5 @@ regexes = [
   '''rk_test_environmentonly123''',
   '''0123456789abcdef0123456789abcdef0123456789abcdef''',
   '''(sk|rk)_(test|live)_abcdefghijklmnopqrstuvwxyz''',
+  '''test-key-0123456789abcdef0123456789abcdef''',
 ]
