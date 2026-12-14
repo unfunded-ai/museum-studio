@@ -1,0 +1,300 @@
+/* Studio Today dashboard only. */
+/* Outer geometry belongs to studio-layout.css, including on Today. */
+
+.studio-home-enhanced .dash-head{
+  align-items:flex-start;
+  margin-bottom:22px;
+}
+
+.studio-home-enhanced .dash-head-summary{
+  margin-top:2px;
+  color:#777168;
+  font-size:15px;
+}
+
+.studio-home-enhanced .dash-kpis{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.studio-home-enhanced .dash-kpi{
+  position:relative;
+  min-height:124px;
+  padding:19px 20px 17px 66px;
+  overflow:hidden;
+  border-color:#ddd9d3;
+  box-shadow:0 1px 1px rgba(26,26,25,.015);
+}
+
+.studio-home-enhanced .dash-kpi-icon{
+  position:absolute;
+  top:18px;
+  left:18px;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  color:#5f705b;
+  background:#edf1eb;
+}
+
+.studio-home-enhanced .dash-kpi:nth-child(2) .dash-kpi-icon{color:#667762;background:#edf1eb}
+.studio-home-enhanced .dash-kpi:nth-child(3) .dash-kpi-icon{color:#6e3b45;background:#f4e9ea}
+.studio-home-enhanced .dash-kpi:nth-child(4) .dash-kpi-icon{color:#8a7966;background:#f3eee8}
+.studio-home-enhanced .dash-kpi-icon svg{width:18px;height:18px}
+.studio-home-enhanced .dash-kpi-label{font-size:12px;line-height:1.25}
+.studio-home-enhanced .dash-kpi-value{margin:9px 0 6px;font-size:30px;line-height:1.05}
+.studio-home-enhanced .dash-kpi-note{font-size:11.5px;line-height:1.35;color:#777168}
+
+/* The old all-inventory hypothetical and value-over-time graphic duplicate the
+   top KPI and are deliberately retired only after the enhancement is active. */
+.studio-home-enhanced .dash-keep,
+.studio-home-enhanced .studio-home-retired{
+  display:none!important;
+}
+
+.studio-home-upper,
+.studio-home-three,
+.studio-home-bottom{
+  display:grid;
+  align-items:start;
+  gap:16px;
+  margin-bottom:16px;
+}
+.studio-home-upper{grid-template-columns:minmax(0,1.72fr) minmax(280px,.9fr)}
+.studio-home-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-home-bottom{grid-template-columns:minmax(280px,.85fr) minmax(0,1.55fr);margin-bottom:0}
+
+/* Compact attention block: important, but no longer the page's billboard. */
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention{
+  margin:0;
+  border-color:#ddd9d3;
+  border-radius:12px;
+  box-shadow:none;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-head{
+  align-items:center;
+  padding:14px 16px 11px;
+  background:#fff!important;
+  border-bottom:1px solid #e8e4de;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-head .eyebrow{display:none}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-head h2{
+  font-size:17px;
+  letter-spacing:-.025em;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-head>span{
+  display:grid;
+  place-items:center;
+  min-width:26px;
+  height:26px;
+  padding:0 7px;
+  color:#fff;
+  background:#7a8a76;
+  border-radius:999px;
+  font-family:Inter,ui-sans-serif,sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0;
+  text-transform:none;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-item{
+  grid-template-columns:36px minmax(0,1fr) auto;
+  gap:11px;
+  min-height:62px;
+  padding:10px 14px;
+  border-bottom-color:#eeeae5;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-item:hover{background:#faf8f5!important}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-mark{
+  width:34px;
+  height:34px;
+  border-radius:9px;
+}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-mark .icon{width:17px;height:17px}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-dot{width:8px;height:8px;border-width:1.5px}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-copy strong{font-size:13px}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-copy small{margin-top:2px;font-size:11.5px;line-height:1.35}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-action{font-size:11.5px;gap:5px}
+.app-page .workspace-main.dash-page .studio-home-upper .dash-attention-action b{font-size:17px}
+
+.studio-home-activity{
+  margin:0!important;
+  padding:16px!important;
+}
+.studio-home-activity .dash-card-head{margin-bottom:7px}
+.studio-home-activity .dash-card-title{font-size:17px}
+.studio-home-activity .dash-activity{
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  padding:9px 0;
+  font-size:11.5px;
+}
+.studio-home-activity .dash-activity-who{display:none}
+.studio-home-activity .dash-activity>div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-home-activity .dash-activity code{font-size:9.5px;color:#999289}
+.studio-home-activity .studio-activity-link{display:inline-block;margin-top:8px;color:#b0400d;font-size:11.5px;font-weight:650;text-decoration:none}
+
+.studio-sales-card{
+  position:relative;
+  margin-bottom:16px;
+  padding:18px 20px 16px!important;
+  border-color:#ddd9d3!important;
+}
+.studio-sales-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:22px;
+  margin-bottom:8px;
+}
+.studio-sales-heading{min-width:0}
+.studio-sales-heading .dash-card-title{display:flex;align-items:center;gap:7px;font-size:18px}
+.studio-sales-heading .dash-card-sub{margin:4px 0 0}
+.studio-sales-legend{display:flex;align-items:center;gap:16px;margin-top:10px;color:#46423d;font-size:11.5px}
+.studio-sales-legend span{display:inline-flex;align-items:center;gap:6px}
+.studio-sales-legend i{width:8px;height:8px;border-radius:50%;background:#7a8a76}
+.studio-sales-legend .is-sculpture i{background:#b0400d}
+.studio-sales-legend .is-other i{background:#8a7966}
+.studio-sales-controls{display:flex;align-items:center;gap:8px;flex:none}
+.studio-sales-toggle{display:flex;padding:2px;background:#f2f0ed;border:1px solid #e1ddd7;border-radius:9px}
+.studio-sales-toggle button,
+.studio-sales-year{
+  height:32px;
+  margin:0;
+  padding:0 11px;
+  color:#4e4943;
+  background:transparent;
+  border:0;
+  border-radius:7px;
+  font:600 11px/1 Inter,ui-sans-serif,sans-serif;
+  cursor:pointer;
+}
+.studio-sales-toggle button[aria-pressed="true"]{color:#1a1a19;background:#fff;box-shadow:0 1px 3px rgba(26,26,25,.09)}
+.studio-sales-year{width:auto;min-width:74px;padding:0 28px 0 10px;background:#fff;border:1px solid #ded9d2}
+.studio-sales-chart{
+  position:relative;
+  width:100%;
+  min-height:260px;
+  overflow:hidden;
+}
+.studio-sales-chart svg{display:block;width:100%;height:auto;min-height:260px;overflow:visible}
+.studio-sales-grid{stroke:#eae6e0;stroke-width:1}
+.studio-sales-axis{fill:#8a847b;font:10px Inter,ui-sans-serif,sans-serif}
+.studio-sales-area-painting{fill:#7a8a76;fill-opacity:.14}
+.studio-sales-area-sculpture{fill:#b0400d;fill-opacity:.10}
+.studio-sales-area-other{fill:#8a7966;fill-opacity:.08}
+.studio-sales-line-painting{fill:none;stroke:#667762;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.studio-sales-line-sculpture{fill:none;stroke:#b0400d;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.studio-sales-line-other{fill:none;stroke:#8a7966;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.studio-sales-point{stroke:#fff;stroke-width:1.5}
+.studio-sales-guide{stroke:#b9b3aa;stroke-width:1;stroke-dasharray:3 3}
+.studio-sales-tooltip{
+  position:absolute;
+  z-index:3;
+  top:26px;
+  width:190px;
+  padding:11px 12px;
+  pointer-events:none;
+  color:#2c2926;
+  background:#fff;
+  border:1px solid #ddd8d1;
+  border-radius:9px;
+  box-shadow:0 8px 26px rgba(26,26,25,.12);
+  font-size:11px;
+}
+.studio-sales-tooltip[hidden]{display:none}
+.studio-sales-tooltip strong{display:block;margin-bottom:7px;font-size:12px}
+.studio-sales-tip-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:6px;margin:5px 0}
+.studio-sales-tip-row i{width:7px;height:7px;border-radius:50%;background:#7a8a76}
+.studio-sales-tip-row.is-sculpture i{background:#b0400d}
+.studio-sales-tip-row.is-other i{background:#8a7966}
+.studio-sales-tip-row b{font-weight:650;font-variant-numeric:tabular-nums}
+.studio-sales-tip-total{display:flex;justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px solid #ece8e2;font-weight:700}
+.studio-sales-empty{
+  position:absolute;
+  inset:48% 0 auto;
+  color:#8b857c;
+  font-size:12px;
+  text-align:center;
+  pointer-events:none;
+}
+.studio-sales-foot{margin-top:3px;color:#8b857c;font-size:10.5px}
+
+.studio-home-three>.dash-card,
+.studio-home-bottom>.dash-card{
+  width:100%;
+  margin:0;
+  padding:17px!important;
+  border-color:#ddd9d3;
+}
+.studio-home-three .dash-card-title,
+.studio-home-bottom .dash-card-title{font-size:16px}
+.studio-home-three .dash-card-sub,
+.studio-home-bottom .dash-card-sub{font-size:11px}
+
+.studio-money-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:10px;
+  overflow:hidden;
+  background:#faf8f5;
+  border:1px solid #e8e4de;
+  border-radius:9px;
+}
+.studio-money-stat{min-width:0;padding:12px;border-right:1px solid #e8e4de;border-bottom:1px solid #e8e4de}
+.studio-money-stat:nth-child(2n){border-right:0}
+.studio-money-stat:nth-last-child(-n+2){border-bottom:0}
+.studio-money-stat span{display:block;margin-bottom:4px;color:#777168;font-size:10px}
+.studio-money-stat strong{display:block;font-size:19px;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.studio-money-stat small{display:block;margin-top:4px;color:#999289;font-size:9.5px;line-height:1.3}
+.studio-money-link{display:inline-block;margin-top:11px;color:#b0400d;font-size:11px;font-weight:650;text-decoration:none}
+
+.studio-home-three .dash-status{margin-top:12px}
+.studio-home-three .dash-status-top{font-size:11.5px}
+.studio-home-three .dash-status-plain{font-size:9.5px}
+.studio-home-three .dash-ladder-row{font-size:10.5px}
+.studio-home-three .dash-ladder{margin-top:12px}
+
+.studio-home-bottom .dash-recent{gap:10px}
+.studio-home-bottom .dash-recent-title{font-size:11.5px;margin-top:7px}
+.studio-home-bottom .dash-recent code{font-size:9.5px}
+
+@media(max-width:1040px){
+  .studio-home-upper{grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr)}
+  .studio-home-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-money-card{grid-column:1/-1}
+}
+
+@media(max-width:820px){
+  .studio-home-enhanced .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio-home-upper,.studio-home-bottom{grid-template-columns:1fr}
+  .studio-sales-head{flex-direction:column}
+  .studio-sales-controls{width:100%;justify-content:space-between}
+  .studio-sales-chart{min-height:230px}
+  .studio-sales-chart svg{min-height:230px}
+}
+
+@media(max-width:720px){
+  .studio-home-enhanced .dash-kpi{min-height:110px;padding:16px 14px 14px 54px}
+  .studio-home-enhanced .dash-kpi-icon{top:15px;left:14px;width:30px;height:30px}
+  .studio-home-enhanced .dash-kpi-value{font-size:25px}
+  .studio-home-three{grid-template-columns:1fr}
+  .studio-money-card{grid-column:auto}
+  .studio-sales-card{padding:16px 13px 13px!important}
+  .studio-sales-controls{align-items:stretch;gap:6px}
+  .studio-sales-toggle{flex:1}
+  .studio-sales-toggle button{flex:1;padding:0 7px}
+  .studio-sales-year{min-width:70px}
+  .studio-sales-tooltip{width:170px;font-size:10.5px}
+  .app-page .workspace-main.dash-page .studio-home-upper .dash-attention-item{grid-template-columns:32px minmax(0,1fr);padding:10px 12px}
+  .app-page .workspace-main.dash-page .studio-home-upper .dash-attention-action{grid-column:2;margin:0}
+}
+
+@media(max-width:480px){
+  .studio-home-enhanced .dash-kpis{grid-template-columns:1fr}
+  .studio-home-enhanced .dash-kpi{min-height:96px}
+  .studio-sales-legend{flex-wrap:wrap;gap:9px 13px}
+}

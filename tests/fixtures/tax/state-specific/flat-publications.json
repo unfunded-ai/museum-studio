@@ -1,0 +1,32 @@
+{
+  "CT": {
+    "official_url": "https://portal.ct.gov/drs/sales-tax/tax-information",
+    "body": "Tax Rates. The sales tax rate of 6.35% applies to the retail sale, lease, or rental of most goods. There are no additional sales taxes imposed by local jurisdictions in Connecticut. Page Last Reviewed or Updated: 06-Jul-2026",
+    "rate_millionths": 63500,
+    "effective_from": "2011-07-01 00:00:00"
+  },
+  "DC": {
+    "official_url": "https://otr.cfo.dc.gov/page/sales-use-tax",
+    "body": "<img alt=\"Window sticker on a car showing 6%\"> Sales and use tax is applied to the sale, lease, or rental of tangible personal property and certain services in the District of Columbia. Office of Tax and Revenue.",
+    "rate_millionths": 60000,
+    "effective_from": "2018-10-01 00:00:00"
+  },
+  "ME": {
+    "official_url": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates",
+    "body": "Sales and Use Tax Rates & Due Dates. Effective 01/01/2026. General Sales 5.5%. Use Tax 5.5%.",
+    "rate_millionths": 55000,
+    "effective_from": "2013-10-01 00:00:00"
+  },
+  "MD": {
+    "official_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=11-104",
+    "body": "Section 11-104. Except as otherwise provided in this section, the sales and use tax rate is: for a taxable price of $1 or more, 6 cents for each exact dollar.",
+    "rate_millionths": 60000,
+    "effective_from": "2008-01-03 00:00:00"
+  },
+  "MA": {
+    "official_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter64H/Section2",
+    "body": "Section 2. An excise is hereby imposed upon sales at retail in the commonwealth of tangible personal property at the rate of 6.25 per cent of gross receipts.",
+    "rate_millionths": 62500,
+    "effective_from": "2009-08-01 00:00:00"
+  }
+}

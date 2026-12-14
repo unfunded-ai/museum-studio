@@ -1,0 +1,139 @@
+/* Museum.Studio section tabs.
+   Apple-style segmented tabs for every section switcher in the studio
+   screens: one soft grey track, the chosen tab a raised white segment. */
+
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: #e7e3dd;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs)::-webkit-scrollbar { display: none; }
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 14px;
+  gap: 7px;
+  color: #5f5a52;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .14s ease, background-color .14s ease, box-shadow .14s ease;
+}
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, .5);
+}
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a.is-active,
+:is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a[aria-selected="true"] {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(26, 26, 25, .14), 0 0 0 1px rgba(26, 26, 25, .04);
+  font-weight: 650;
+}
+
+/* Keep each tab group in the place its page already expects. */
+.record-tabs { margin: 4px 0 0; }
+.lb-tabs { margin-top: 18px; }
+.people-tabs { margin: -8px 0 22px; }
+.sup-tabs { flex: none; }
+.settings-tabs { margin: 0 0 24px; }
+.drawer-tabs {
+  flex: none;
+  max-width: calc(100% - 56px);
+  margin: 12px 28px 0;
+}
+
+.lb-tabs span { opacity: .58; }
+
+/* Artwork sections stay visible; narrow layouts wrap inside the track rather than scroll. */
+.app-page .record-tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.app-page .record-tabs a { padding-inline: 13px; }
+
+@media (max-width: 760px) {
+  :is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs) a {
+    min-height: 40px;
+  }
+  .app-page .record-tabs { margin-left: 0; margin-right: 0; padding: 4px; }
+  .app-page .record-tabs a { padding: 9px 12px; font-size: 13.5px; }
+  .drawer-tabs {
+    max-width: calc(100% - 36px);
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+}
+
+
+/* Studio Settings: every destination stays visible; the track wraps, never a scrolling strip. */
+.drawer-panel[data-drawer="settings"] .drawer-tabs {
+ display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px;
+ padding:4px;background:#e7e3dd;border-radius:12px;overflow:visible;white-space:normal;
+}
+.drawer-panel[data-drawer="settings"] .drawer-tabs a {
+ display:block;flex:0 0 auto;min-width:0;min-height:0;
+ padding:8px 12px;margin:0;border:0;border-radius:9px;
+ font-size:13px;line-height:1.4;white-space:nowrap;text-align:left;box-shadow:none;
+}
+.drawer-panel[data-drawer="settings"] .drawer-tabs a:hover {background:rgba(255,255,255,.5);color:#1a1a19}
+.drawer-panel[data-drawer="settings"] .drawer-tabs a.is-active {background:#fff;color:#1a1a19;font-weight:600;box-shadow:0 1px 3px rgba(26,26,25,.14),0 0 0 1px rgba(26,26,25,.04)}
+.drawer-panel[data-drawer="settings"] .drawer-tabs a:focus-visible {outline:2px solid #1a1a19;outline-offset:2px}
+@media(max-width:640px){.drawer-panel[data-drawer="settings"] .drawer-tabs{padding:4px}}
+
+/* Paperwork cards share a title baseline and a caption baseline. */
+.app-page .record-locked-docs > :is(a,span,button){display:grid;grid-template-rows:2.8em auto;align-content:start;gap:8px}
+.app-page .record-locked-docs small{margin-top:0}
+
+/* Contact identity, status and actions must fit inside either half-width panel. */
+.app-page .record-two-panels .record-panel-heading{align-items:flex-start}
+.app-page .record-two-panels .data-list article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:start}
+.app-page .record-two-panels .data-list article>div:first-child{min-width:0;overflow-wrap:anywhere}
+.app-page .record-two-panels .data-list .status-pill{justify-self:end;white-space:nowrap}
+.app-page .record-two-panels .record-list-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px}
+
+/* The segmented track carries its own shape; the old tab baseline under the artwork header goes. */
+.app-page .record-command:has(> .record-tabs) { border-bottom: 0; }
+
+/* Phones: a tab row that cannot fit on one row becomes an even grid, never three plus one (record-tabs.js sets is-grid). */
+@media (max-width: 560px) {
+  body.app-page :is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs).is-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--tab-cols, 2), minmax(0, 1fr));
+    width: auto;
+    overflow: visible;
+  }
+  body.app-page :is(.record-tabs, .lb-tabs, .people-tabs, .sup-tabs, .drawer-tabs, .settings-tabs).is-grid > a {
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
+}

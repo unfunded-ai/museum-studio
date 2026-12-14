@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {linkUrl,moveLinks,linkParts} from '../frontend/microsite/text-links.mjs';
+assert.equal(linkUrl('example.com/lookbook?x=1&y=2'),'https://example.com/lookbook?x=1&y=2');
+for(const value of ['javascript:alert(1)','data:text/html,test','//example.com','https://name:secret@example.com','https://example.com/\nfoo','https://example.com/\\evil','not a url'])assert.equal(linkUrl(value),null,value);
+const link={start:5,end:13,url:'https://example.com/'};
+assert.deepEqual(moveLinks('Read lookbook now','Please read lookbook now',[link]),[{...link,start:12,end:20}]);
+assert.deepEqual(moveLinks('Read lookbook now','Read latest lookbook now',[link]),[{...link,start:12,end:20}]);
+assert.deepEqual(moveLinks('Read lookbook now','Read lookbook! now',[link]),[link],'Typing after a link stays outside it');
+assert.deepEqual(moveLinks('Read lookbook now','Read lookBOOK now',[link]),[link],'Editing part of the label preserves the link');
+assert.deepEqual(moveLinks('Read lookbook now','Read LOOKbook now',[link]),[link],'Editing the beginning of the label preserves the link');
+assert.deepEqual(moveLinks('Read lookbook now','Read now',[link]),[],'Deleting the whole label removes its metadata');
+assert.deepEqual(moveLinks('Read lookbook now','Read look\nbook now',[link]),[],'A line break splits the label and clears its link');
+assert.deepEqual(moveLinks('Read lookbook now','🎨 Read lookbook now',[link]),[{...link,start:7,end:15}],'Offsets count Unicode characters');
+assert.deepEqual(linkParts('A & B',0,[{start:2,end:3,url:'https://example.com/'}]),[{text:'A '},{text:'&',url:'https://example.com/',index:0},{text:' B'}]);
+console.log('PASS text link URLs, ranges and copy editing');

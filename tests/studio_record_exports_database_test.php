@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/plan_access_requests_database_test.php';
+require $root.'/public/app/record_exports.php';
+if(!is_dir($root.'/var'))mkdir($root.'/var',0777,true);
+db()->prepare('UPDATE artworks SET title=?,internal_notes=?,price_minor=? WHERE id=?')->execute(['=HYPERLINK("https://example.test")',str_repeat('Long artist note ',2500),12345,$real]);
+$tables=studio_export_tables(db(),$sid);
+request_check(array_keys($tables)===['Works','People','Sales','Offers'],'Workbook contains the four requested record sets');
+request_check(count($tables['Works']['rows'])===11,'All artwork states export on Free');
+request_check(studio_export_tables(db(),$sid+999999)['Works']['rows']===[],'Export is scoped to authenticated studio');
+request_check(!in_array('public_token',$tables['Offers']['columns'],true),'Private offer bearer tokens excluded');
+$xlsx=$root.'/var/studio-export-fixture.xlsx';studio_export_workbook($tables,$xlsx);
+$zip=new ZipArchive();request_check($zip->open($xlsx)===true,'Excel package opens');
+$sheet=$zip->getFromName('xl/worksheets/sheet1.xml');
+request_check(str_contains($sheet,'=HYPERLINK')&&!str_contains($sheet,'<f>'),'Formula-like artist text stays literal');
+request_check(str_contains($sheet,'continued 2')&&str_contains(html_entity_decode(strip_tags($sheet),ENT_QUOTES|ENT_XML1,'UTF-8'),str_repeat('Long artist note ',2500)),'Long notes preserved in continuation columns');
+request_check(str_contains($sheet,'<v>123.45</v>'),'Money exports as numeric currency amount');
+foreach(['xl/workbook.xml','xl/worksheets/sheet1.xml','xl/worksheets/sheet2.xml','xl/worksheets/sheet3.xml','xl/worksheets/sheet4.xml'] as $part)request_check(simplexml_load_string($zip->getFromName($part))!==false,'Valid Excel XML '.$part);$zip->close();
+$folder=$root.'/public/uploads/'.$sid.'/'.$real;if(!is_dir($folder))mkdir($folder,0777,true);
+$png=base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jM1sAAAAASUVORK5CYII=');file_put_contents($folder.'/export-fixture.png',$png);
+db()->prepare("INSERT INTO artwork_images (artwork_id,image_role,sort_order,storage_path,original_name,mime_type,size_bytes,created_at) VALUES (?,'primary',0,?,'fixture.png','image/png',?,UTC_TIMESTAMP())")->execute([$real,'uploads/'.$sid.'/'.$real.'/export-fixture.png',strlen($png)]);
+$archive=$root.'/var/studio-image-fixture.zip';studio_export_images(db(),$sid,$archive);
+$zip=new ZipArchive();$zip->open($archive);request_check($zip->numFiles===2,'ZIP includes image and truthful manifest');
+request_check(str_starts_with($zip->getNameIndex(0),$real.'-')&&$zip->getFromIndex(0)===$png,'Image is grouped by artwork and unchanged');$zip->close();
+echo "Export fixtures retained: $xlsx and $archive\n";

@@ -1,0 +1,800 @@
+/* Global Museum.Studio top bar and Universal Search.
+   The chrome stays quiet; the retrieval UI carries the complexity. */
+:root{
+  --search-burgundy:#650d1b;
+  --search-burgundy-hover:#540a16;
+  --global-action-width:124px;
+  --global-action-height:38px;
+}
+
+.sr-only{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+
+.app-page .topbar{
+  min-height:110px;
+  padding:18px clamp(24px,4vw,52px);
+}
+.app-page .topbar>div:not(.global-topbar-actions){min-width:0}
+.app-page .topbar .eyebrow{margin:0 0 3px;font-size:10px;color:#77716a;letter-spacing:.18em}
+.app-page .studio-name{margin:0;font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.app-page.studio-purpose-enabled .global-studio-identity{display:grid;gap:6px;min-width:0}
+.studio-site-status{display:flex;align-items:center;gap:10px;color:#625d56;font-size:13px;line-height:1.2;white-space:nowrap}
+.studio-site-status form{display:flex;margin:0}
+.studio-site-switch{position:relative;width:46px;height:24px;padding:0;border:0;border-radius:999px;background:#b4232c;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:background .16s ease}
+.studio-site-status.is-online .studio-site-switch{background:#43804f}
+.studio-site-switch span{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .16s ease}
+.studio-site-status.is-online .studio-site-switch span{transform:translateX(22px)}
+.studio-site-switch:hover{filter:brightness(.94)}
+.studio-site-switch:focus-visible{outline:3px solid rgba(101,13,27,.24);outline-offset:3px}
+
+.global-topbar-actions{
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+  gap:12px;
+}
+body.app-page:not(.studio-purpose-enabled) .global-topbar-actions{gap:24px}
+.global-search-button,.global-preview-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:var(--global-action-width);
+  min-width:var(--global-action-width);
+  height:var(--global-action-height);
+  gap:10px;
+  padding:0 18px;
+  color:#1a1a19;
+  background:#fff;
+  border:1px solid #bdb8b1;
+  border-radius:6px;
+  font-weight:650;
+  cursor:pointer;
+  text-decoration:none;
+}
+.global-search-button{border-color:var(--search-burgundy)}
+.global-preview-button{width:162px;min-width:162px;white-space:nowrap}
+.global-preview-button.is-disabled{color:#77716a;background:#f3f1ee;cursor:not-allowed}
+body.app-page:not(.studio-purpose-enabled) .global-search-button{
+  width:160px;
+  min-width:160px;
+  height:50px;
+  padding:0 18px;
+  border-radius:9px;
+}
+.global-search-button:hover,.global-preview-button:hover{color:#1a1a19;background:#f7f5f2}
+.global-search-button:focus-visible,.global-preview-button:focus-visible{outline:3px solid rgba(101,13,27,.24);outline-offset:3px}
+.global-search-button svg,.global-preview-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.global-header-divider{align-self:stretch;width:1px;min-width:1px;margin:0 8px;background:#e2ded8}
+
+body.app-page:not(.studio-purpose-enabled) .account-chip.global-login-identity{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+  min-width:128px;
+  margin-left:auto;
+  padding-left:24px;
+  gap:1px;
+  border-left:1px solid #e2ded8;
+}
+body.app-page:not(.studio-purpose-enabled) .global-login-label{color:#77716a;font-size:12px;font-weight:400;line-height:1.25}
+body.app-page:not(.studio-purpose-enabled) .global-login-name{color:#1a1a19;font-size:16px;font-weight:650;line-height:1.25;white-space:nowrap}
+
+/* Keep the existing dashboard action and Search exactly the same box size. */
+@media(min-width:721px){
+  .app-page .dash-add{
+    width:var(--global-action-width);
+    min-width:var(--global-action-width);
+    height:var(--global-action-height);
+    min-height:var(--global-action-height);
+    padding:0 14px;
+    justify-content:center;
+  }
+}
+
+
+/* Large page-title help marks read as annotations to the title, so they sit
+   like superscripts. Field-label help marks keep their existing inline layout. */
+.app-page .workspace-main h1>.helpmark{
+  position:relative;
+  top:-.45em;
+  display:inline-flex;
+  margin-left:3px;
+  vertical-align:baseline;
+  line-height:1;
+}
+
+/* The website-order help mark belongs before its peer action. Keep both on one
+   centered baseline so the question mark does not make the button sit low. */
+.app-page .workspace-main .works-order-action{
+  flex-direction:row-reverse!important;
+}
+.app-page .workspace-main .works-order-action .helpmark-pop{
+  left:-8px!important;
+  right:auto!important;
+}
+
+/* The artwork record suppressed the old top bar and sized itself to 100vh.
+   Once the global header is restored, subtract the header instead of creating
+   an unnecessary second viewport of height. */
+.app-page .topbar + .workspace-main--record .record-editor{
+  min-height:calc(100vh - 110px);
+  min-height:calc(100dvh - 110px);
+}
+
+
+body.global-search-open{overflow:hidden}
+.global-search-backdrop[hidden]{display:none!important}
+.global-search-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:clamp(26px,7vh,74px) 24px;
+  background:rgba(26,26,25,.24);
+}
+.global-search-dialog{
+  display:flex;
+  flex-direction:column;
+  width:min(920px,calc(100vw - 48px));
+  max-height:calc(100dvh - clamp(52px,14vh,148px));
+  min-height:min(650px,calc(100dvh - 52px));
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #e2ded8;
+  border-radius:14px;
+  box-shadow:0 22px 70px rgba(26,26,25,.18);
+}
+.global-search-querybar{
+  display:grid;
+  grid-template-columns:30px minmax(0,520px) auto 1fr auto 36px;
+  align-items:center;
+  min-height:68px;
+  padding:0 18px 0 24px;
+  gap:12px;
+  border-bottom:1px solid #e2ded8;
+  flex:none;
+}
+.global-search-query-icon{width:25px;height:25px;fill:none;stroke:#1a1a19;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.global-search-input{
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  color:#1a1a19;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:-.015em;
+}
+.global-search-input:focus{border:0;box-shadow:none;outline:0}
+.global-search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+.global-search-clear{flex:none;padding:4px 8px;color:#8c867e;background:transparent;border:0;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer}
+.global-search-clear:hover{color:#1a1a19;background:#f4f2ef}
+.global-search-clear[hidden]{display:none}
+.global-search-clear{grid-column:3}
+.global-search-esc{grid-column:5}
+.global-search-close{grid-column:6}
+.global-search-input::placeholder{color:#8c867e;font-weight:400}
+.global-search-esc{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:47px;
+  height:31px;
+  padding:0 9px;
+  color:#514d47;
+  background:#faf9f7;
+  border:1px solid #e2ded8;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:650;
+}
+.global-search-close{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:36px;
+  height:36px;
+  padding:0;
+  color:#4a4741;
+  background:#fff;
+  border:1px solid #e2ded8;
+  border-radius:50%;
+  cursor:pointer;
+}
+.global-search-close:hover{background:#f4f2ef;color:#1a1a19}
+.global-search-close:focus-visible{outline:2px solid #1a1a19;outline-offset:2px}
+.global-search-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+
+.global-search-scopes{
+  display:flex;
+  align-items:center;
+  min-height:58px;
+  padding:0 18px;
+  gap:4px;
+  flex-wrap:wrap;
+  padding-top:10px;
+  padding-bottom:10px;
+  flex:none;
+  border-bottom:1px solid #ece9e5;
+  scrollbar-width:thin;
+}
+.global-search-scope{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:0 11px;
+  gap:7px;
+  color:#2e2c29;
+  background:transparent;
+  border:0;
+  border-radius:7px;
+  white-space:nowrap;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:650;
+}
+.global-search-scope small{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:21px;
+  height:20px;
+  padding:0 5px;
+  color:#706b64;
+  background:#f1efeb;
+  border-radius:999px;
+  font-size:10px;
+  font-weight:650;
+}
+.global-search-scope:hover{background:#f4f2ef}
+.global-search-scope.is-active{color:#fff;background:var(--search-burgundy)}
+.global-search-scope.is-active small{color:#fff;background:rgba(255,255,255,.16)}
+.global-search-scope:focus-visible{outline:2px solid #1a1a19;outline-offset:2px}
+
+.global-search-results{
+  min-height:0;
+  padding:18px 22px 26px;
+  overflow-y:scroll;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  scrollbar-color:#8f8a83 #f1efeb;
+  flex:1 1 auto;
+}
+.global-search-results::-webkit-scrollbar{width:10px}
+.global-search-results::-webkit-scrollbar-track{background:#f1efeb}
+.global-search-results::-webkit-scrollbar-thumb{background:#8f8a83;border:2px solid #f1efeb;border-radius:999px}
+.global-search-start,
+.global-search-empty{
+  max-width:620px;
+  margin:54px auto;
+  text-align:center;
+}
+.global-search-start strong,
+.global-search-empty strong{display:block;margin-bottom:7px;font-size:20px;letter-spacing:-.025em}
+.global-search-start p,
+.global-search-empty p{margin:0;color:#6b665e;font-size:14px;line-height:1.6}
+.global-search-weak{
+  display:flex;
+  align-items:baseline;
+  margin:0 0 16px;
+  padding:12px 14px;
+  gap:10px;
+  color:#514d47;
+  background:#f7f5f2;
+  border:1px solid #e5e1dc;
+  border-radius:9px;
+  font-size:12px;
+}
+.global-search-weak strong{color:#1a1a19;font-size:12px}
+.global-search-section-label,
+.global-search-group-heading strong{
+  color:#5f5a53;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.13em;
+}
+.global-search-best{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid #e8e4df}
+.global-search-best .global-search-section-label{display:block;margin:0 0 9px 4px}
+.global-search-columns{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);
+  gap:18px;
+}
+.global-search-primary-groups,
+.global-search-secondary-groups{min-width:0}
+.global-search-group{margin-bottom:18px}
+.global-search-group-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:28px;
+  padding:0 4px 6px;
+  border-bottom:1px solid #ece9e5;
+}
+.global-search-group-heading span{color:#8b857c;font-size:11px}
+.global-search-result{
+  display:grid;
+  grid-template-columns:50px minmax(0,1fr) 18px;
+  align-items:center;
+  min-height:74px;
+  padding:9px 7px;
+  gap:12px;
+  color:#1a1a19;
+  border-bottom:1px solid #efede9;
+  border-radius:7px;
+  text-decoration:none;
+}
+.global-search-result:hover,
+.global-search-result.is-selected{background:#f5f3f0}
+.global-search-result:focus-visible{outline:2px solid #1a1a19;outline-offset:-2px;background:#f5f3f0}
+.global-search-result.is-best{
+  min-height:88px;
+  padding:10px;
+  background:#fbfaf8;
+  border:1px solid #e5e1dc;
+  border-radius:10px;
+}
+.global-search-thumb,
+.global-search-result-mark{
+  width:50px;
+  height:50px;
+  border-radius:7px;
+}
+.global-search-thumb{display:block;object-fit:cover;background:#f1efeb}
+.global-search-result-mark{
+  display:grid;
+  place-items:center;
+  color:#69645d;
+  background:#f1efeb;
+  font-size:14px;
+  font-weight:700;
+}
+.global-search-result-copy{display:flex;min-width:0;flex-direction:column;line-height:1.28}
+.global-search-result-copy>strong{overflow:hidden;font-size:14px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.global-search-result-subtitle{margin-top:2px;color:#403d38;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.global-search-result-meta{margin-top:3px;color:#77716a;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.global-search-result-arrow{color:#706b64;font-size:25px;font-weight:300;line-height:1}
+.global-search-interpretation{
+  margin-top:4px;
+  padding:15px 16px;
+  color:#393633;
+  background:#f7f5f2;
+  border:1px solid #ece8e3;
+  border-radius:9px;
+}
+.global-search-interpretation strong{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.global-search-interpretation p{margin:0;font-size:12px;line-height:1.55}
+.global-search-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:50px;
+  padding:0 24px;
+  gap:18px;
+  color:#756f68;
+  background:#fbfaf8;
+  border-top:1px solid #e8e4df;
+  flex:none;
+  font-size:11px;
+}
+.global-search-footer span:first-child{color:#1a1a19;font-weight:650}
+.global-search-dialog.is-loading .global-search-query-icon{opacity:.45}
+
+@media(max-width:900px){
+  .app-page .topbar{padding-left:24px;padding-right:24px}
+  .global-topbar-actions{gap:9px}
+  .global-preview-button{width:130px;min-width:130px}
+  body.app-page:not(.studio-purpose-enabled) .global-topbar-actions{gap:16px}
+  body.app-page:not(.studio-purpose-enabled) .account-chip.global-login-identity{padding-left:16px;min-width:112px}
+  .global-search-columns{grid-template-columns:1fr}
+}
+
+@media(max-width:720px){
+  .app-page .topbar{
+    min-height:116px;
+    padding:8px 14px;
+    gap:6px;
+    flex-wrap:wrap;
+    background:#fff;
+  }
+  .app-page .topbar .mobile-menu{display:inline-grid;place-items:center;flex:0 0 38px;width:38px;height:38px;margin-right:4px;padding:0}
+  .app-page .topbar>div:not(.global-topbar-actions){min-width:0;flex:1 1 auto}
+  .app-page .studio-name{max-width:100%;font-size:14px}
+  .global-studio-identity{flex:1 1 calc(100% - 54px)}
+  .studio-site-status{font-size:11px;gap:8px}
+  .studio-site-switch{width:42px;height:22px}
+  .studio-site-switch span{width:16px;height:16px}
+  .studio-site-status.is-online .studio-site-switch span{transform:translateX(20px)}
+  .global-topbar-actions{order:3;width:100%;min-width:0;margin-left:0;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  /* The label sets the width on a phone. A fixed track pushed "Preview
+     website" outside its own border. */
+  .global-preview-button{width:auto;min-width:0;max-width:100%;height:44px;padding:0 14px;font-size:12.5px;gap:7px}
+  .global-search-button{
+    width:44px;
+    min-width:44px;
+    height:44px;
+    padding:0;
+    border-radius:9px;
+  }
+  .global-search-button span{display:none}
+  .global-search-button svg{width:20px;height:20px}
+  .global-header-divider{margin:0 2px}
+
+  body.app-page:not(.studio-purpose-enabled) .topbar{
+    min-height:64px;
+    gap:4px;
+    flex-wrap:nowrap;
+  }
+  body.app-page:not(.studio-purpose-enabled) .global-topbar-actions{order:initial;width:auto;margin-left:8px;gap:9px;justify-content:initial}
+  body.app-page:not(.studio-purpose-enabled) .global-search-button{width:44px;min-width:44px;height:44px;padding:0;border-radius:9px}
+  body.app-page:not(.studio-purpose-enabled) .account-chip.global-login-identity{min-width:0;max-width:92px;padding-left:9px;gap:0}
+  body.app-page:not(.studio-purpose-enabled) .global-login-label{display:none}
+  body.app-page:not(.studio-purpose-enabled) .global-login-name{display:block;max-width:82px;overflow:hidden;font-size:12px;text-overflow:ellipsis}
+
+  body.app-page:not(.studio-purpose-enabled) .topbar + .workspace-main--record .record-editor{
+    min-height:calc(100vh - 64px);
+    min-height:calc(100dvh - 64px);
+  }
+  body.app-page.studio-purpose-enabled .topbar + .workspace-main--record .record-editor{
+    min-height:calc(100vh - 116px);
+    min-height:calc(100dvh - 116px);
+  }
+
+  .global-search-backdrop{align-items:stretch;padding:0;background:#fff}
+  .global-search-dialog{
+    width:100%;
+    max-height:100dvh;
+    min-height:100dvh;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .global-search-querybar{grid-template-columns:26px minmax(0,1fr) auto 36px;min-height:64px;padding:0 12px 0 16px;gap:8px}
+  .global-search-input{font-size:16px}
+  .global-search-esc{display:none}
+  .global-search-close{grid-column:4}
+  .global-search-scopes{min-height:53px;padding:0 10px}
+  .global-search-results{padding:14px 14px 24px}
+  .global-search-result{grid-template-columns:46px minmax(0,1fr) 16px;min-height:70px;padding:9px 5px;gap:10px}
+  .global-search-thumb,.global-search-result-mark{width:46px;height:46px}
+  .global-search-columns{display:block}
+  .global-search-footer{min-height:48px;padding:0 16px}
+  .global-search-footer span:last-child{display:none}
+}
+
+@media(max-width:390px){
+  .app-page .topbar{padding-left:10px;padding-right:10px}
+  .global-topbar-actions{gap:6px}
+  .global-preview-button{width:auto;min-width:0;padding:0 12px;font-size:12px}
+  body.app-page:not(.studio-purpose-enabled) .global-topbar-actions{gap:6px;margin-left:5px}
+  body.app-page:not(.studio-purpose-enabled) .account-chip.global-login-identity{max-width:76px;padding-left:7px}
+  body.app-page:not(.studio-purpose-enabled) .global-login-name{max-width:68px;font-size:11.5px}
+}
+
+/* Today attention: approved header and rollover gray. */
+.app-page .dash-attention-head{background:#dddddd!important}
+.app-page .dash-attention-item:hover{background:#dddddd!important}
+
+/* Today newest artworks: equal tracks regardless of title length. */
+.app-page .dash-recent{grid-template-columns:repeat(4,minmax(0,1fr))}
+.app-page .dash-recent>a{min-width:0}
+
+/* Settings header: make the product label a direct flex sibling of Settings. */
+.drawer-head-title{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  white-space:nowrap!important;
+}
+.drawer-head-title>.icon{margin-top:0!important;flex:none}
+.drawer-head-title>div{display:block!important;flex:none;min-width:0;white-space:nowrap!important}
+.drawer-head-title h1{display:block!important;width:auto!important;margin:0!important;white-space:nowrap!important}
+.drawer-head-title h1::after{content:none!important;display:none!important}
+.drawer-head-title>div::after{content:none!important;display:none!important}
+.drawer-head-title::after{
+  content:'MUSEUM.STUDIO';
+  display:block!important;
+  flex:none;
+  margin-left:12px;
+  color:#000!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:.05em;
+  white-space:nowrap!important;
+}
+@media(max-width:640px){
+  .drawer-head-title::after{margin-left:10px;font-size:14px!important;color:#000!important;font-weight:700!important}
+}
+
+/* Studio shell alignment to the owner-approved Gallery benchmark, 2026-08-22.
+   Gallery is the source of truth for shell rhythm. These rules normalize only
+   Studio geometry and scale; they do not alter Studio navigation destinations
+   or any Gallery host styling. */
+@media(min-width:721px){
+  /* All routes get their canvas and gutters from studio-layout.css. */
+  /* Artwork content shares the same outer edges as every other Studio page.
+     Keep useful space inside those edges by removing nested column gutters. */
+  body.studio-purpose-enabled .record-editor{gap:28px}
+  body.studio-purpose-enabled .record-rail{min-width:0;padding:0 0 34px;border-right:0;background:transparent}
+  body.studio-purpose-enabled .record-rail h1{font-size:32px;overflow-wrap:anywhere}
+  body.studio-purpose-enabled .record-command{padding:0;background:transparent}
+  body.studio-purpose-enabled .record-tab-content{padding:24px 0 60px}
+  body.studio-purpose-enabled .record-tabs a{padding-left:9px;padding-right:9px}
+  body.studio-purpose-enabled .record-action-row{flex-wrap:wrap}
+  body.studio-purpose-enabled .record-body{container:studio-artwork / inline-size}
+  body.app-page:not(.gallery-account-host) .workspace-main{
+    padding-top:24px;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .sidebar-brand{
+    padding-bottom:18px;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .nav-item{
+    min-height:32px;
+    padding:6px 12px;
+    gap:10px;
+    font-size:13px;
+    line-height:1.2;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .nav-item .icon{
+    width:17px;
+    height:17px;
+  }
+}
+
+@media(min-width:901px){
+  body.studio-purpose-enabled .record-editor{grid-template-columns:clamp(200px,21vw,248px) minmax(0,1fr)}
+}
+@container studio-artwork (max-width:640px){
+  .record-fields--three,.record-fields--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .record-history-layout,.record-two-panels{grid-template-columns:1fr}
+}
+
+@media(max-height:820px) and (min-width:721px){
+  body.app-page:not(.gallery-account-host) .sidebar{
+    padding-top:18px;
+    padding-bottom:10px;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .sidebar-brand{
+    padding-bottom:12px;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .sidebar-brand img{
+    width:142px;
+  }
+  body.app-page:not(.gallery-account-host) .sidebar .nav-item{
+    min-height:29px;
+    padding-top:5px;
+    padding-bottom:5px;
+    font-size:12.5px;
+  }
+}
+
+@media(min-width:721px){
+  body.app-page:not(.studio-purpose-enabled) .global-search-button svg{width:21px;height:21px}
+}
+
+/* Museum.Studio compact button system, 2026-08-26.
+   Buttons only. Navigation, tabs, toggles, chips and form fields are deliberately untouched. */
+@media(min-width:721px){
+  body.app-page:not(.gallery-office-page) .button,
+  body.app-page:not(.gallery-office-page) .sale-action,
+  body.app-page:not(.gallery-office-page) .set-btn,
+  body.app-page:not(.gallery-office-page) .quotes-act,
+  body.app-page:not(.gallery-office-page) .people-save,
+  body.app-page:not(.gallery-office-page) .lb-add,
+  body.app-page:not(.gallery-office-page) .lb-send,
+  body.app-page:not(.gallery-office-page) .lb-save,
+  body.app-page:not(.gallery-office-page) .dash-add,
+  body.app-page:not(.gallery-office-page) .sup-new,
+  body.app-page:not(.gallery-office-page) .sup-send,
+  body.app-page:not(.gallery-office-page) .paid-save,
+  body.app-page:not(.gallery-office-page) .record-publish,
+  body.app-page:not(.gallery-office-page) .record-preview,
+  body.app-page:not(.gallery-office-page) .record-save,
+  body.app-page:not(.gallery-office-page) .record-action-row>a,
+  body.app-page:not(.gallery-office-page) .record-actions-panel summary,
+  body.app-page:not(.gallery-office-page) .record-actions-panel details a,
+  body.app-page:not(.gallery-office-page) .record-actions-panel details button,
+  body.app-page:not(.gallery-office-page) .record-panel-heading a,
+  body.app-page:not(.gallery-office-page) .record-document button,
+  body.app-page:not(.gallery-office-page) .record-versions>button,
+  body.app-page:not(.gallery-office-page) .stats-close,
+  body.app-page:not(.gallery-office-page) .stats-open,
+  body.app-page:not(.gallery-office-page) .gal-pause,
+  body.app-page:not(.gallery-office-page) .gal-open{
+    min-height:32px!important;
+    padding:6px 11px!important;
+    border-radius:7px!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+  }
+
+  body.app-page:not(.gallery-office-page) .sale-action{
+    min-height:32px!important;
+    padding:6px 9px!important;
+    font-size:11.5px!important;
+  }
+  body.app-page:not(.gallery-office-page) .sale-fulfilment .button{
+    height:32px!important;
+    min-height:32px!important;
+  }
+  body.app-page:not(.gallery-office-page) .record-action-row>a{
+    min-width:145px!important;
+  }
+  body.app-page:not(.gallery-office-page) .global-search-button,
+  body.app-page:not(.gallery-office-page) .dash-add{
+    width:120px!important;
+    min-width:120px!important;
+    height:36px!important;
+    min-height:36px!important;
+    padding:0 12px!important;
+    border-radius:7px!important;
+    font-size:12px!important;
+  }
+body.app-page:not(.gallery-office-page) .global-search-close,
+  body.app-page:not(.gallery-office-page) .drawer-close-round,
+  body.app-page:not(.gallery-office-page) .sale-refund-close{
+    width:32px!important;
+    height:32px!important;
+    min-width:32px!important;
+    min-height:32px!important;
+    padding:0!important;
+  }
+  body.app-page:not(.gallery-office-page) .workspace-main>.page-heading .works-action,
+  body.app-page:not(.gallery-office-page) .workspace-main .works-tools .works-action{
+    width:134px!important;
+    min-width:134px!important;
+    height:32px!important;
+    min-height:32px!important;
+    padding:0 11px!important;
+    font-size:12px!important;
+    border-radius:7px!important;
+  }
+
+  body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-card-body{
+    grid-template-columns:56px minmax(0,1fr) 150px 120px!important;
+  }
+}
+
+@media(min-width:721px){
+  body.app-page.studio-purpose-enabled .global-search-button{
+    width:var(--global-action-width)!important;
+    min-width:var(--global-action-width)!important;
+    height:var(--global-action-height)!important;
+    min-height:var(--global-action-height)!important;
+  }
+}
+
+/* Search window refresh, 2026-09-25 (the old look was dated).
+   Calm and light: the window is only as tall as its answers, no heavy borders,
+   no forced scrollbar or footer bar, soft rounded results, ink-black selection. */
+.global-search-backdrop{background:rgba(26,26,25,.32);backdrop-filter:blur(3px)}
+.global-search-dialog{min-height:0;border:0;border-radius:18px;box-shadow:0 30px 90px rgba(26,26,25,.22),0 2px 8px rgba(26,26,25,.06)}
+.global-search-querybar{min-height:72px;padding:0 20px 0 26px;border-bottom:0}
+.global-search-query-icon{width:22px;height:22px;stroke:#8c867e}
+.global-search-input{font-size:20px;font-weight:450}
+.global-search-esc{display:none}
+.global-search-scopes{min-height:0;padding:0 22px 14px;gap:6px;border-bottom:1px solid #f0eeea}
+.global-search-scope{min-height:30px;padding:0 12px;gap:6px;color:#4a4741;background:#f5f3f0;border-radius:999px;font-size:12.5px;font-weight:550}
+.global-search-scope small{min-width:0;height:auto;padding:0;color:#9c968d;background:transparent;font-size:12px;font-weight:500}
+.global-search-scope:hover{background:#ece9e4;color:#1a1a19}
+.global-search-scope.is-active{color:#fff;background:#1a1a19}
+.global-search-scope.is-active small{color:rgba(255,255,255,.7);background:transparent}
+.global-search-results{padding:14px 16px 20px;overflow-y:auto;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#d6d2cc transparent}
+.global-search-results::-webkit-scrollbar{width:8px}
+.global-search-results::-webkit-scrollbar-track{background:transparent}
+.global-search-results::-webkit-scrollbar-thumb{background:#d6d2cc;border:0;border-radius:999px}
+.global-search-start,.global-search-empty{margin:40px auto 44px}
+.global-search-start strong,.global-search-empty strong{font-size:18px;font-weight:600}
+.global-search-weak{background:transparent;border:0;padding:4px 8px;color:#6b665e}
+.global-search-best{border-bottom:0;padding-bottom:6px}
+.global-search-group-heading{border-bottom:0;padding:0 8px 4px}
+.global-search-section-label,.global-search-group-heading strong{color:#8b857c;font-size:10.5px;font-weight:650;letter-spacing:.1em}
+.global-search-result{min-height:62px;padding:8px 10px;border-bottom:0;border-radius:12px;grid-template-columns:44px minmax(0,1fr) 18px}
+.global-search-result:hover,.global-search-result.is-selected{background:#f5f3f0}
+.global-search-result.is-best{min-height:70px;background:#f7f5f2;border:0;border-radius:14px}
+.global-search-thumb,.global-search-result-mark{width:44px;height:44px;border-radius:10px}
+.global-search-result-mark{background:#efece8;color:#8b857c;font-weight:600}
+.global-search-result-copy>strong{font-weight:600}
+.global-search-result-subtitle{color:#6b665e}
+.global-search-result-meta{color:#9c968d}
+.global-search-result-arrow{color:#c4bfb7;font-size:20px}
+.global-search-interpretation{background:transparent;border:0;padding:8px 10px}
+.global-search-footer{display:none}
+
+/* Search tabs, 2026-09-25 (Help was stashed on a second row).
+   The window is about 13% wider. The areas are quiet text tabs on one line,
+   like Active and Archived on Sales, and only appear once something is typed.
+   Results sit in one column: Go to, then Help, then records. */
+@media(min-width:721px){.global-search-dialog{width:min(1040px,calc(100vw - 48px))}}
+.global-search-scopes{display:none;flex-wrap:nowrap;gap:22px;padding:0 28px;border-bottom:1px solid #ece9e5}
+.global-search-dialog.has-query .global-search-scopes{display:flex}
+.global-search-scope{position:relative;min-height:44px;padding:0;gap:6px;color:#6b665e;background:transparent;border-radius:0;font-size:13.5px;font-weight:550;white-space:nowrap}
+.global-search-scope:hover{background:transparent;color:#1a1a19}
+.global-search-scope.is-active{color:#1a1a19;background:transparent}
+.global-search-scope.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#1a1a19}
+.global-search-scope small,.global-search-scope.is-active small{color:#9c968d;font-size:12.5px}
+.global-search-columns{display:block}
+.global-search-group{margin-top:10px}
+/* The suggestion list is 85% white with a soft blur behind it, so it reads as a light layer over the results (2026-09-25). */
+.global-search-dialog .global-search-suggestions{background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* The search field has a thin outline in the same light gray as Clear (2026-09-25). */
+.global-search-input{height:46px;padding:0 14px;border:1px solid #8c867e;border-radius:10px;background:#fff}
+.global-search-input:focus{border:1px solid #8c867e;box-shadow:none;outline:0}
+@media(max-width:760px){
+  .global-search-scopes{flex-wrap:wrap;gap:0 18px;padding:0 16px}
+  .global-search-scope{min-height:40px}
+}
+
+/* Studio Sales right rail + global help-card correction, 2026-08-26.
+   On desktop the money and its actions are one visual column. Help cards are
+   allowed to render at their natural height, and legacy helpmark positioning
+   is neutralized after the bubble is moved to document.body. */
+/* Compact Sales cards, 2026-09-25: a small square thumbnail, the
+   buttons side by side under the sentence, the amount on the right. Details
+   open below the sentence only when asked for, so a card is only as tall as
+   its content. */
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-card{padding:16px 20px}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-card-body{
+  grid-template-columns:64px minmax(0,1fr) 150px!important;
+  grid-template-areas:"thumb text amount" "thumb actions actions" "thumb details details";
+  column-gap:18px!important;
+  row-gap:12px!important;
+  align-items:start;
+}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-thumb{grid-area:thumb;width:64px;height:64px;background:#f5f5f5}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-thumb img{object-fit:contain}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-text{grid-area:text;min-width:0}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-sentence{margin-top:4px;font-size:14px}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-amount{grid-area:amount;width:100%}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-actions-row{grid-area:actions;display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;width:auto}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-action{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:34px;padding:0 12px;font-size:13px;white-space:nowrap}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-action .sale-action-label{display:grid}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-breakdown-panel{grid-area:details;display:none;min-width:0}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-card-body:has(.sale-breakdown-toggle:checked) .sale-breakdown-panel{display:block}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-lines{max-width:560px}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-line span:last-child{white-space:nowrap}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-fulfilment{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;max-width:none}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-fulfilment label{min-width:0}
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-fulfilment input,
+body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-fulfilment select{min-width:0;width:100%;margin-top:0}
+/* A disclosure label must occupy the same space in both states. */
+body.app-page:not(.gallery-office-page) .sale-action-label{display:grid}
+body.app-page:not(.gallery-office-page) .sale-action-label > span{grid-area:1 / 1;display:block}
+body.app-page:not(.gallery-office-page) .sale-breakdown-open{visibility:hidden}
+body.app-page:not(.gallery-office-page) .sale-card-body:has(.sale-breakdown-toggle:checked) .sale-breakdown-shut{display:block;visibility:hidden}
+body.app-page:not(.gallery-office-page) .sale-card-body:has(.sale-breakdown-toggle:checked) .sale-breakdown-open{visibility:visible}
+@media(max-width:760px){
+  body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-card-body{grid-template-columns:48px minmax(0,1fr)!important;grid-template-areas:"thumb text" "amount amount" "actions actions" "details details";gap:10px!important}
+  body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-thumb{width:48px;height:48px}
+  body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-amount{text-align:left}
+  body.app-page:not(.gallery-office-page) .workspace-main.sales-page .sale-fulfilment{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+body.app-page:not(.gallery-office-page) .help-bubble{
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.app-page:not(.gallery-office-page) .helpmark-pop.help-bubble{
+  bottom:auto!important;
+  right:auto!important;
+}
+/* Suggestion list: 85% see-through frosted glass (15% white, 12px blur), neutral gray hover (2026-09-25). */
+.global-search-dialog .global-search-suggestions{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.global-search-dialog .global-search-suggestion:hover,.global-search-dialog .global-search-suggestion.is-active{background:#e4e4e4;color:#1a1a19}
+.global-search-dialog .global-search-suggestion:hover .global-search-suggestion-meta,.global-search-dialog .global-search-suggestion.is-active .global-search-suggestion-meta{color:#8b857c}

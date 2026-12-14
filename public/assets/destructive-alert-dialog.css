@@ -1,0 +1,167 @@
+/* Museum.Studio destructive confirmation dialog.
+   Mirrors the quiet Base UI / shadcn alert-dialog pattern without importing a
+   second component framework into the PHP application. Studio only. */
+
+.museum-alert-layer[hidden] {
+  display: none !important;
+}
+
+.museum-alert-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.museum-alert-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 25, .52);
+  backdrop-filter: blur(1.5px);
+}
+
+.museum-alert-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: 24px;
+  color: #1a1a19;
+  background: #fff;
+  border: 1px solid #d8d4ce;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(26, 26, 25, .22);
+  animation: museum-alert-in 140ms ease-out;
+}
+
+.museum-alert-header {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.museum-alert-media {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #8f310c;
+  background: #fdf5f0;
+  border: 1px solid #ead4c6;
+  border-radius: 10px;
+}
+
+.museum-alert-media svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.museum-alert-title {
+  margin: 1px 0 7px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.018em;
+}
+
+.museum-alert-description {
+  margin: 0;
+  color: #6b665e;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.museum-alert-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  gap: 10px;
+}
+
+.museum-alert-description p { margin: 0 0 12px; }
+.museum-alert-description p:last-child { margin-bottom: 0; }
+.museum-alert-confirm[hidden] { display: none; }
+.museum-alert-button[hidden] { display: none; }
+.museum-alert-footer:has([data-alert-record-sale]:not([hidden])) { flex-wrap: wrap; }
+.museum-alert-confirm { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 0; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.museum-alert-confirm input { flex: 0 0 16px; width: 16px; height: 16px; margin: 2px 0 0; accent-color: #1a1a19; }
+.museum-alert-confirm input:focus-visible { outline: 2px solid #1a1a19; outline-offset: 3px; }
+.museum-alert-action:disabled { opacity: .45; cursor: not-allowed; }
+/* The text box for a link or an address: the same quiet lines as the popup. */
+.museum-alert-field[hidden] { display: none; }
+.museum-alert-field { display: grid; gap: 6px; margin: 18px 0 0; color: #6b665e; font-size: 13px; line-height: 1.4; }
+.museum-alert-field span:empty { display: none; }
+.museum-alert-field input { box-sizing: border-box; width: 100%; min-height: 41px; padding: 9px 12px; color: #1a1a19; background: #fff; border: 1px solid #cfcac2; border-radius: 8px; font: 400 14px/1.3 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.museum-alert-field input:focus-visible { outline: 0; border-color: #1a1a19; box-shadow: 0 0 0 3px rgba(26, 26, 25, .12); }
+.museum-alert-field input[readonly] { background: #f4f2ef; }
+.museum-alert-dialog { max-height: calc(100dvh - 48px); overflow-y: auto; }
+
+.museum-alert-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 94px;
+  min-height: 41px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font: 650 13px/1 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.museum-alert-cancel {
+  color: #1a1a19;
+  background: #fff;
+  border: 1px solid #cfcac2;
+}
+
+.museum-alert-cancel:hover {
+  background: #f4f2ef;
+}
+
+.museum-alert-action {
+  color: #fff;
+  background: #9b3410;
+  border: 1px solid #9b3410;
+}
+
+.museum-alert-action:hover {
+  background: #842c0d;
+  border-color: #842c0d;
+}
+
+.museum-alert-button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(26, 26, 25, .12);
+}
+
+body.museum-alert-open {
+  overflow: hidden;
+}
+
+@keyframes museum-alert-in {
+  from { opacity: 0; transform: translateY(5px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 560px) {
+  .museum-alert-layer { padding: 16px; }
+  .museum-alert-dialog { padding: 21px; border-radius: 12px; }
+  .museum-alert-header { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; }
+  .museum-alert-media { width: 34px; height: 34px; }
+  .museum-alert-footer { flex-direction: column-reverse; }
+  .museum-alert-button { width: 100%; }
+  .museum-alert-field input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-alert-dialog { animation: none; }
+}

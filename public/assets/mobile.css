@@ -1,0 +1,184 @@
+/* Museum.Studio phone layer.
+   Derived from the approved 390 x 844 Museum.Studio Mobile design.
+   Bottom navigation is intentionally not defined here because that work is
+   owned separately. Desktop remains governed by app.css. */
+
+@media(max-width:720px){
+  html{background:#f4f2ef}
+  body.app-page{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .app-page .app-shell{width:100%;background:#f4f2ef}
+  .app-page .workspace{width:100%;min-width:0}
+  .app-page .topbar{min-height:58px;padding:8px 16px;background:#f4f2ef}
+  .app-page .topbar .eyebrow{display:none}
+  .app-page .studio-name{font-size:14px;font-weight:600}
+  .app-page .account-chip>span{width:34px;height:34px}
+  .app-page .workspace-main{box-sizing:border-box;width:100%;min-width:0;max-width:100vw;padding:24px 20px 112px;overflow-x:clip}
+  .app-page .workspace-main--record{padding:0 0 92px}
+
+  .app-page .page-heading{margin-bottom:20px;gap:14px}
+  .app-page .page-heading h1,.app-page .intake-heading h1{font-size:27px;line-height:1.1;margin-bottom:7px}
+  .app-page .page-heading>div>p:last-child,.app-page .intake-heading>p:last-child{font-size:14.5px;line-height:1.55}
+  .app-page .intake-heading{margin-bottom:20px}
+  .app-page .intake-heading .back-link{margin-bottom:14px}
+
+  .app-page .works-tools{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:12px}
+  .app-page .works-tools label{width:100%;min-width:0;margin:0}
+  .app-page .works-tools input{min-height:48px;margin-top:5px}
+  .app-page .works-tools .button{width:100%;min-height:46px}
+  .app-page .artwork-list-panel{padding:0 16px;border-radius:12px}
+  .app-page .artwork-table--approved .artwork-row{grid-template-columns:48px minmax(0,1fr) auto;min-height:73px;gap:13px;padding:12px 0}
+  .app-page .artwork-table--approved .artwork-row--head,
+  .app-page .artwork-table--approved .artwork-drag,
+  .app-page .artwork-table--approved .artwork-row>*:nth-child(4),
+  .app-page .artwork-table--approved .artwork-row>*:nth-child(5),
+  .app-page .artwork-table--approved .artwork-row>*:nth-child(6),
+  .app-page .artwork-table--approved .artwork-row>*:nth-child(7){display:none}
+  .app-page .artwork-table--approved .artwork-row>*:nth-child(8){display:grid!important}
+  .app-page .artwork-table--approved .artwork-thumb{width:48px;height:48px;border-radius:8px}
+  .app-page .artwork-table--approved .artwork-name strong{font-size:15.5px;font-weight:500}
+  .app-page .artwork-table--approved .artwork-name small{margin-top:2px;font-size:12.5px}
+  /* Owner decision 14 Oct 2026: the phone row shows size and price under the title, as in the approved design. */
+  .app-page .artwork-table--approved .artwork-name:has(.artwork-phone-line) small{display:none}
+  .app-page .artwork-table--approved .artwork-phone-line{display:block;margin-top:2px;font-size:13px;color:#8b857c;font-variant-numeric:tabular-nums}
+  .app-page .artwork-table--approved .artwork-phone-line>span{white-space:nowrap}
+  .app-page .artwork-table--approved .col-status{justify-items:end;text-align:right}
+  .app-page .artwork-table--approved .col-status small{font-size:11.5px;color:#9c968d}
+
+  .app-page .artwork-form{display:flex;max-width:none;flex-direction:column}
+  .app-page .artwork-form>.form-section:nth-of-type(1){order:2}
+  .app-page .artwork-form>.form-section:nth-of-type(2){order:1}
+  .app-page .artwork-form>.form-section:nth-of-type(3){order:3}
+  .app-page .artwork-form>.form-section:nth-of-type(4){order:4}
+  .app-page .artwork-form>.form-actions{order:5}
+  .app-page .form-section{margin:0 0 28px;padding:0;background:transparent;border:0;border-radius:0}
+  .app-page .form-section__intro{margin-bottom:14px;gap:0}
+  .app-page .form-section__intro>span{display:none}
+  .app-page .form-section__intro h2{margin-bottom:3px;font-size:17px;letter-spacing:-.02em}
+  .app-page .form-section__intro p{font-size:13.5px;line-height:1.5}
+  .app-page .upload-grid{grid-template-columns:1fr;gap:10px}
+  .app-page .upload-box--primary{min-height:210px;color:#fff;background:#1a1a19;border:0;border-radius:16px}
+  .app-page .upload-box--primary:hover{border-color:transparent}
+  .app-page .upload-box--primary .upload-icon{color:#fff;background:transparent}
+  .app-page .upload-box--primary small,.app-page .upload-box--primary .upload-preview{color:#c9c5bf}
+  .app-page .upload-box:not(.upload-box--primary){min-height:58px;flex-direction:row;justify-content:center;background:#fff;border:1px solid #cfcac2;border-radius:12px}
+  .app-page .upload-box:not(.upload-box--primary) .upload-icon{width:30px;height:30px;margin:0;background:transparent}
+  .app-page .upload-box:not(.upload-box--primary) small{display:none}
+  .app-page .upload-rule{font-size:12.5px;line-height:1.5}
+  .app-page .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .app-page .category-card{min-height:78px;padding:12px 8px;border-radius:10px}
+  .app-page .category-card:last-child{grid-column:1/-1}
+  .app-page .category-mark{height:27px}
+  .app-page .category-mark .icon{width:22px;height:22px}
+  .app-page .form-grid.form-grid--three{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .app-page .form-actions{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:12;align-items:stretch;margin:8px -8px 0;padding:14px;gap:10px;background:rgba(244,242,239,.97);border:1px solid #d8d4ce;border-radius:12px;backdrop-filter:blur(12px)}
+  .app-page .form-actions p{font-size:12.5px;line-height:1.45}
+  .app-page .form-actions>div{display:grid;grid-template-columns:1fr;width:100%;gap:8px}
+  .app-page .form-actions .button{width:100%;min-height:48px}
+
+  .app-page .dash-head{align-items:flex-start;flex-wrap:wrap;min-width:0;margin-bottom:18px}
+  .app-page .dash-head>*,.app-page .dash-card{min-width:0;max-width:100%}
+  .app-page .dash-head h1{font-size:27px}
+  .app-page .dash-add{min-height:44px;padding:10px 14px}
+  .app-page .dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .app-page .dash-kpi{padding:15px 16px}
+  .app-page .dash-kpi-value{font-size:27px}
+  .app-page .dash-card{padding:18px}
+  .app-page .dash-row,.app-page .dash-row--wide,.app-page .dash-row--narrow{grid-template-columns:1fr;gap:12px}
+  .app-page .dash-recent{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+  .app-page .record-rail{padding:18px 16px 22px}
+  .app-page .record-rail h1{font-size:30px}
+  .app-page .record-publish,.app-page .record-preview{min-height:48px}
+  .app-page .record-hero{max-width:320px;margin-left:auto;margin-right:auto}
+  .app-page .record-command,.app-page .record-tab-content{padding-left:16px;padding-right:16px}
+  .app-page .record-command{padding-top:16px}
+  .app-page .record-ready,.app-page .record-actions-panel,.app-page .record-panel{border-radius:11px}
+  .app-page .record-action-row>a{min-height:54px}
+  .app-page .record-tabs{margin-left:-16px;margin-right:-16px;padding:0 8px;scrollbar-width:none}
+  .app-page .record-tabs::-webkit-scrollbar{display:none}
+  .app-page .record-tabs a{min-height:44px;padding:12px 11px;font-size:13.5px}
+
+  .app-page .drawer-panel{width:100%}
+  .app-page .drawer-head{padding:16px 18px}
+  .app-page .drawer-head-left{gap:14px}
+  .app-page .drawer-head-left>img{width:92px}
+  .app-page .drawer-head-title p{display:none}
+  .app-page .drawer-tabs{flex-wrap:nowrap;overflow-x:auto;padding:6px 14px 0;scrollbar-width:none}
+  .app-page .drawer-tabs::-webkit-scrollbar{display:none}
+  .app-page .drawer-tabs a{min-height:44px;padding:11px 12px}
+  .app-page .drawer-body{padding:18px 16px 100px}
+  .app-page .set-card,.app-page .set-trial{padding:18px}
+  .app-page .set-actions .set-btn{min-height:44px}
+  .app-page .settings-save{bottom:0;padding:12px 0}
+
+  .app-page .lb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .app-page .lb-card-body{padding:13px 14px 15px}
+  .app-page .lb-card-name{font-size:14.5px}
+  .app-page .lb-card-image{aspect-ratio:1;padding:10px}
+  .app-page .lb-header{margin:-24px -20px 22px;padding:16px 20px 0}
+  .app-page .lb-header-top{flex-direction:column;gap:14px;min-width:0}
+  .app-page .lb-header-left,.app-page .lb-title-row,.app-page .lb-body{min-width:0;max-width:100%}
+  .app-page .lb-title-row h1{font-size:25px}
+  .app-page .lb-title-row h1{min-width:0;overflow-wrap:anywhere}
+  .app-page .lb-header-actions{width:100%;margin-top:0;flex-wrap:wrap}
+  .app-page .lb-header-actions>a{min-width:0}
+  .app-page .lb-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .app-page .lb-tabs::-webkit-scrollbar{display:none}
+  .app-page .lb-send{min-height:44px}
+  .app-page .lb-works{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .app-page .lb-link-row{align-items:stretch;flex-direction:column}
+  .app-page .lb-link{box-sizing:border-box;width:100%;min-width:0}
+
+  .app-page .sale-card{padding:16px}
+  .app-page .sale-action,.app-page .sales-manual .button{min-height:44px}
+  .app-page .sale-actions-row{gap:8px}
+  .app-page .people-save,.app-page .quotes-act,.app-page .set-btn,.app-page .paid-save{min-height:44px}
+  .app-page .people-layout,.app-page .quotes-layout{grid-template-columns:1fr}
+  .app-page .people-row,.app-page .quotes-row{grid-template-columns:1fr 1fr}
+
+  .app-page .gal-bar{padding:12px 18px}
+  .app-page .gal-bar-actions{width:100%;justify-content:space-between}
+  .app-page .gal-works{grid-template-columns:1fr;gap:34px;padding:0 20px}
+
+  .app-page .stats-panel{top:0;bottom:0;max-height:100vh;min-height:0}
+  .app-page .stats-head{padding:18px 16px 14px}
+  .app-page .stats-body{padding:20px 16px 92px}
+}
+
+@media(max-width:430px){
+  .app-page .workspace-main{padding-left:16px;padding-right:16px}
+  .app-page .form-grid.form-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* Add a work: a third of the phone is too narrow for "Centimeters", so Price takes its own row. */
+  .app-page .form-grid.form-grid--year-unit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .app-page .form-grid.form-grid--year-unit>label:nth-child(3){grid-column:1/-1}
+  /* Add a work: "Optional" can push Depth onto two lines, so the three size boxes line up along the bottom. */
+  .app-page .form-grid.form-grid--sizes{align-items:end}
+  .app-page .dash-kpis{grid-template-columns:1fr 1fr}
+  .app-page .lb-grid{grid-template-columns:1fr 1fr}
+}
+
+/* Phone accents from the approved design, 390 by 844.
+   The rust is the design's single accent and marks the primary action, the
+   raised Add tab and anything genuinely urgent. The card border is the same
+   token the rest of the phone layer uses for panels. */
+@media(max-width:760px){
+  .app-page .form-actions .button--primary{background:#b0400d;border-color:#b0400d;color:#fff}
+  .app-page .form-actions .button--primary:hover{background:#993709;border-color:#993709}
+  .app-page .form-actions .button--primary[disabled]{background:#e5ded9;border-color:#e2ded8;color:#8b857c}
+  .app-page .dash-card,.app-page .dash-kpi{border-color:#e2ded8}
+
+  /* Today on a phone. The desktop tile hangs its icon in a 66px left gutter,
+     which the phone padding removes, so the icon sat on top of the label.
+     Here the icon takes its own line above the label. */
+  .app-page .studio-home-enhanced .dash-kpi{min-height:0;padding:14px 14px 15px}
+  .app-page .studio-home-enhanced .dash-kpi-icon{position:static;width:28px;height:28px;margin-bottom:9px}
+  .app-page .studio-home-enhanced .dash-kpi-icon svg{width:16px;height:16px}
+  .app-page .dash-kpi-label,.app-page .dash-kpi-note{min-width:0;overflow-wrap:anywhere}
+
+  /* The trial strip stacks instead of squeezing three columns into 390px. */
+  .app-page .dash-trial{flex-wrap:wrap;align-items:flex-start;gap:10px;padding:14px 16px}
+  .app-page .dash-trial-body{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:4px}
+  .app-page .dash-trial-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px}
+  .app-page .dash-paused{flex-wrap:wrap;align-items:flex-start;gap:10px}
+  .app-page .dash-paused>div{flex:1 1 100%}
+}

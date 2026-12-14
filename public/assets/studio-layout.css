@@ -1,0 +1,226 @@
+/* One content canvas for EVERY authenticated artist Studio route.
+   The shell owns outer width and gutters; page modules own only their interior.
+   Keep this server-loaded and scoped to Studio, not public galleries or Gallery
+   Office. Specificity intentionally beats the older, dynamically loaded layers. */
+body.studio-purpose-enabled {
+  --studio-content-gutter: clamp(24px, 5vw, 72px);
+  --studio-text-intro: 15px;
+  --studio-text-action: 12px;
+}
+
+/* Every CMS link has a baseline, even in record details and messages.
+   Keep specificity below component classes so styled buttons, navigation and
+   status links retain their approved colors. Public websites are excluded. */
+:where(body.studio-purpose-enabled) a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+:where(body.studio-purpose-enabled) a:where(:hover) {
+  color: var(--rust);
+}
+:where(body.studio-purpose-enabled) a:where(:focus-visible) {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* Shared CMS introductions and actions. Keep headings and supporting text in
+   their existing roles; public artwork and website typography are separate. */
+body.app-page.studio-purpose-enabled .workspace-main > .page-heading > div > p:last-child,
+body.app-page.studio-purpose-enabled .workspace-main > .intake-heading > p:last-child,
+body.app-page.studio-purpose-enabled .workspace-main > .record-heading > div > p:last-child {
+  font-size: var(--studio-text-intro);
+}
+@media (min-width: 721px) {
+  body.app-page.studio-purpose-enabled:not(.gallery-office-page) .sale-action {
+    font-size: var(--studio-text-action) !important;
+  }
+}
+/* A money breakdown is a compact set of pairs, not the width of its card. */
+body.app-page.studio-purpose-enabled .sale-breakdown-panel .sale-lines {
+  width: min(100%, 440px);
+  box-sizing: border-box;
+}
+body.app-page.studio-purpose-enabled .sale-breakdown-panel .sale-line {
+  gap: 24px;
+}
+
+/* Owner-approved Studio wordmark; Gallery keeps its existing branding. */
+@font-face {
+  font-family: StudioLogoInter;
+  src: url('studio-logo-inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.sidebar-brand.studio-sidebar-brand { min-height: 84px; }
+.studio-sidebar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 7px;
+  font-family: StudioLogoInter, Inter, sans-serif;
+  color: #fff;
+  text-decoration: none;
+}
+.studio-sidebar-logo b {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.013em;
+  white-space: nowrap;
+}
+.studio-sidebar-logo em { color: #B0400D; font-style: normal; }
+.studio-sidebar-logo small {
+  margin-top: 2.16px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+.studio-sidebar-logo:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 2px; }
+
+/* Owner-specified matching Studio disclosure bars. Beat compact button rules. */
+body.studio-purpose-enabled .catalogue-arrange,
+body.app-page.studio-purpose-enabled:not(.gallery-account-host) .stats-open {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 16px !important;
+  border: 1px solid #e2ded8;
+  border-radius: 10px !important;
+  background: #e4e4e4;
+  color: #1a1a19;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 20px !important;
+  letter-spacing: normal;
+}
+body.studio-purpose-enabled .catalogue-arrange > summary { line-height: 20px; }
+body.app-page.studio-purpose-enabled:not(.gallery-account-host) .stats-open {
+  display: list-item;
+  list-style: disclosure-closed inside;
+  min-height: 54px !important;
+}
+@media (max-width: 720px) {
+  body.studio-purpose-enabled .catalogue-arrange,
+  body.app-page.studio-purpose-enabled:not(.gallery-account-host) .stats-open { padding: 14px !important; }
+  body.app-page.studio-purpose-enabled:not(.gallery-account-host) .stats-open { min-height: 50px !important; }
+}
+
+body.studio-purpose-enabled .app-shell > .workspace > main.workspace-main {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: var(--studio-content-gutter);
+}
+
+/* Full-page forms and panels must not introduce a second, narrower canvas.
+   Text measures, individual controls, tabs and overlay dialogs are not canvases. */
+body.studio-purpose-enabled .workspace-main > :where(
+  .page-heading, .dash-head, .intake-heading, .settings-heading,
+  .artwork-form, .record-editor, .lb-header, .lb-body,
+  .sup-guides, .sup-guide-article, .settings-drawer-page, .settings-approved
+),
+body.studio-purpose-enabled .lb-body > :where(.lb-look, .lb-share),
+body.studio-purpose-enabled .record-tab-content > :where(
+  .record-tab-form, .record-two-panels, .record-history-grid
+) {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* The Lookbook header used negative margins to escape the shared canvas. */
+body.studio-purpose-enabled .workspace-main > .lb-header {
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* Artwork sections share the rail's outer edges when stacked on a phone.
+   Desktop uses the same rule with two columns inside the common canvas. */
+body.studio-purpose-enabled .workspace-main .record-rail {
+  min-width: 0;
+  padding-inline: 0;
+  background: transparent;
+  border-right: 0;
+}
+body.studio-purpose-enabled .workspace-main .record-command,
+body.studio-purpose-enabled .workspace-main .record-tab-content {
+  min-width: 0;
+  padding-inline: 0;
+}
+body.studio-purpose-enabled .workspace-main .record-body { min-width: 0; }
+body.studio-purpose-enabled .workspace-main .record-tabs {
+  margin-inline: 0;
+}
+body.studio-purpose-enabled .workspace-main--record > .alert {
+  margin-inline: 0;
+}
+body.studio-purpose-enabled .artwork-form > .form-actions {
+  margin-inline: 0;
+}
+
+/* Keep prose comfortable to read without shortening its surrounding panel. */
+body.studio-purpose-enabled .sup-guide-article > :where(ol, p) { max-width: 76ch; }
+
+/* The catalogue responds to its panel width, including the sidebar and gutters.
+   Keep the existing wide table and phone summary; wrap laptop rows without
+   hiding prices, shipping or status. Gallery's separate stylesheet is untouched. */
+body.studio-purpose-enabled [data-works-order-form] .artwork-table--approved {
+  container: studio-catalogue / inline-size;
+}
+body.studio-purpose-enabled [data-works-order-form] .artwork-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body.studio-purpose-enabled [data-works-order-form] [data-work-row] > div:has(> .table-label) {
+  align-self: stretch;
+  align-content: start;
+}
+@media (min-width: 721px) {
+  body.studio-purpose-enabled [data-works-order-form] .artwork-row {
+    grid-template-columns: 24px 58px minmax(0, 1.2fr) minmax(0, 1.4fr) repeat(3, 110px) 130px;
+  }
+  @container studio-catalogue (max-width: 910px) {
+    body.studio-purpose-enabled [data-works-order-form] .artwork-row {
+      grid-template-columns: 24px 58px repeat(3, minmax(0, 1fr));
+      grid-template-areas: "drag thumb name name status" "drag thumb material material status" ". . price keep shipping";
+      gap: 8px 12px;
+      padding-block: 16px;
+    }
+    body.studio-purpose-enabled [data-works-order-form] .artwork-row--head { display: none; }
+    body.studio-purpose-enabled [data-works-order-form] [data-work-row] > * { display: grid !important; }
+    body.studio-purpose-enabled [data-works-order-form] .artwork-drag { grid-area: drag; }
+    body.studio-purpose-enabled [data-works-order-form] .artwork-thumb { grid-area: thumb; align-self: start; }
+    body.studio-purpose-enabled [data-works-order-form] .artwork-name { grid-area: name; }
+    body.studio-purpose-enabled [data-works-order-form] [data-work-row] > :nth-child(4) { grid-area: material; }
+    body.studio-purpose-enabled [data-works-order-form] [data-work-row] > :nth-child(5) { grid-area: price; }
+    body.studio-purpose-enabled [data-works-order-form] [data-work-row] > :nth-child(6) { grid-area: keep; }
+    body.studio-purpose-enabled [data-works-order-form] [data-work-row] > :nth-child(7) { grid-area: shipping; }
+    body.studio-purpose-enabled [data-works-order-form] .col-money { text-align: left; align-self: start; }
+    body.studio-purpose-enabled [data-works-order-form] .col-status { grid-area: status; text-align: right; justify-items: end; }
+  }
+  @container studio-catalogue (max-width: 500px) {
+    body.studio-purpose-enabled [data-works-order-form] .artwork-row {
+      grid-template-areas: "drag thumb name name name" "drag thumb material material material" ". . price keep shipping" ". . status status status";
+    }
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  body.studio-purpose-enabled [data-works-order-form] .works-tools { flex-wrap: wrap; }
+  body.studio-purpose-enabled [data-works-order-form] .works-tools > label { min-width: 0; max-width: 100%; }
+  body.studio-purpose-enabled [data-works-order-form] .works-order-action { margin-left: auto; }
+}
+/* A visible scrollbar leaves less than 320 CSS pixels on a 320px screen. */
+html:has(body.studio-purpose-enabled [data-works-order-form]) { min-width: 0; }
+
+@media (max-width: 720px) {
+  body.studio-purpose-enabled { --studio-content-gutter: 20px; }
+}
+@media (max-width: 430px) {
+  body.studio-purpose-enabled { --studio-content-gutter: 16px; }
+}

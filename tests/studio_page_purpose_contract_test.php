@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);
+$index=(string)file_get_contents($root.'/public/studio/index.php');
+$js=(string)file_get_contents($root.'/public/assets/studio-page-purpose.js');
+$css=(string)file_get_contents($root.'/public/assets/studio-page-purpose.css');
+$search=(string)file_get_contents($root.'/public/assets/search.js');
+foreach (['studio-purpose-enabled','assets/studio-page-purpose.js','assets/studio-page-purpose.css'] as $value) if(!str_contains($index,$value))throw new RuntimeException('Missing Studio loader: '.$value);
+foreach (['dashboard','artworks','artwork-new','contacts','messages','private-prices','sales','getting-paid','lookbooks','storefront','migrations','account','statistics','facts','words','images','price','interest','selling','paperwork','history','profile','studio','appearance','shipping'] as $key) if(!preg_match('/[\'\"]?'.preg_quote($key,'/').'[\'\"]?:g\(/',$js))throw new RuntimeException('Missing guide: '.$key);
+// Regional and Sales tax became Settings, Selling (13 Oct 2026). Selling has its own guide beside the artwork Selling & shipping tab.
+if(substr_count($js,'"selling":g(')<2||!str_contains($js,'"settings-selling")'))throw new RuntimeException('Missing guide: Settings, Selling');
+foreach (['#dda106','780px','::backdrop','@media print','font-size:13px','font-size:14px','700 20px/1.25','grid-template-columns:repeat(3,minmax(0,1fr))','background:#f7f4ef','overflow:auto','color:#b0400d;font-weight:700;text-decoration:none'] as $value) if(!str_contains($css,$value))throw new RuntimeException('Missing Gallery benchmark contract: '.$value);
+if(str_contains($js,'No verified page guide is linked here yet.')||str_contains($js,"el('small'"))throw new RuntimeException('Help must not fall back to missing links or fine-print instructions');
+foreach (['Need more help? ', 'Open Museum.Studio Support', "el('button','studio-purpose-close sale-refund-close')", "setAttribute('aria-label','Close')", "'M6 6l12 12M18 6L6 18'", "'stroke-width':'1.8'"] as $value) if(!str_contains($js,$value))throw new RuntimeException('Missing benchmark footer or shared circular Close control: '.$value);
+if(preg_match('/\.studio-purpose-close[^{}]*\{/', $css))throw new RuntimeException('Help must inherit refund/archive close styling, including hover, without overriding it');
+if(str_contains($css,'text-decoration:underline')||str_contains($css,'text-underline-offset'))throw new RuntimeException('Page help links must never be underlined');
+if(!str_contains($css,'.studio-purpose-dialog .studio-purpose-kicker{color:#626262;'))throw new RuntimeException('Help eyebrow must always use legible neutral gray, never amber or brown');
+foreach (['studio-purpose-steps','Start here:','studio-purpose-explanation'] as $required) if(!str_contains($js,$required))throw new RuntimeException('Original help structure and additive explanation required: '.$required);
+if(!str_contains($js,'dialog.showModal()')||!str_contains($js,'studio:record-tab-loaded')||!str_contains($js,'event.stopImmediatePropagation()'))throw new RuntimeException('Missing modal/dynamic drawer safety');
+if(str_contains($js,'fetch(')||str_contains($js,'innerHTML')||str_contains($js,'localStorage'))throw new RuntimeException('Guidance must not fetch/write data or inject HTML');
+if(!str_contains($js,".workspace > .topbar .global-topbar-actions")||!str_contains($js,"actions.append(divider,button('main'))"))throw new RuntimeException('Help must follow the shared header divider');
+foreach(['command.prepend(row)','heading.after(row)','studio-purpose-heading','main.prepend(row)'] as $old)if(str_contains($js,$old))throw new RuntimeException('Per-page positioning must not return: '.$old);
+if(!str_contains($js,'studio:topbar-ready')||!str_contains($css,'width:108px;height:38px;min-height:38px')||!str_contains($css,'margin:0'))throw new RuntimeException('Shared header readiness and aligned sizing required');
+if(str_contains($js,'studio-purpose-website-status')||str_contains($js,'Website control:'))throw new RuntimeException('Page help must not inject whole-site guidance into unrelated pages');
+if(!str_contains($css,'width:86px;height:44px;min-height:44px'))throw new RuntimeException('Mobile header must keep an accessible Page help control');
+if(!str_contains($js,"const label = 'Page help'"))throw new RuntimeException('Short help label must fit without shrinking or scaling text');
+if(!str_contains($css,'body.app-page.studio-purpose-enabled .workspace > .topbar{padding-right:var(--studio-content-gutter,clamp(24px,5vw,72px))}'))throw new RuntimeException('The header action group must align with the shared Studio content right edge');
+foreach(['Logged in as','global-login-identity'] as $removed)if(str_contains($js,$removed))throw new RuntimeException('Removed login identity returned to Studio Page help: '.$removed);
+if(!str_contains($search,"timeZone: greeting.dataset.timeZone || 'UTC'")||!str_contains($search,'greeting.dataset.displayName'))throw new RuntimeException('Today must use the artist time zone and complete display name');
+echo "Studio page-purpose route/style/isolation contract passed.\n";

@@ -1,0 +1,121 @@
+/* Site design treatments. No page-layout selectors are permitted here. */
+.artist-style-editorial.artist-page-press .artist-page-title{font-size:calc(clamp(42px,6vw,78px) * var(--artist-type-scale,1));letter-spacing:-.045em;line-height:1.03}
+.artist-style-editorial.artist-page-press .artist-hero h2{font-size:calc(clamp(32px,4vw,52px) * var(--artist-type-scale,1));line-height:1.08;letter-spacing:-.035em}
+.artist-style-editorial.artist-page-press .artist-section-title{font-size:calc(15px * var(--artist-type-scale,1));text-transform:uppercase;letter-spacing:.16em}
+.artist-style-editorial.artist-page-press .artist-featured-works .artist-grid h2{font-weight:400;font-size:calc(23px * var(--artist-type-scale,1));line-height:1.2;font-family:var(--gallery-heading)}
+.artist-style-editorial.artist-page-press .artist-press-quote blockquote{font-size:calc(clamp(38px,5vw,66px) * var(--artist-type-scale,1))}
+.artist-style-editorial.artist-page-press .artist-press-coverage h2{font-size:calc(clamp(27px,3.5vw,42px) * var(--artist-type-scale,1));letter-spacing:-.025em}
+.artist-style-editorial.artist-page-press .artist-press-mentions li{font-size:calc(26px * var(--artist-body-scale,1))}
+
+
+
+
+.artist-style-editorial.artist-page-home .artist-text-style-quote p{font-size:calc(clamp(24px,2.5vw,36px) * var(--artist-body-scale,1));line-height:1.35;color:var(--gallery-text);font-style:normal}
+.artist-style-editorial.artist-page-about .artist-hero h2{font-size:calc(clamp(34px,4vw,54px) * var(--artist-type-scale,1));line-height:1.1;letter-spacing:-.035em}
+
+
+
+
+
+
+
+.artist-style-nocturne.artist-page-home{background:var(--gallery-background);color:var(--gallery-text)}
+.artist-style-nocturne.artist-page-about{background:var(--gallery-background);color:var(--gallery-text)}
+.artist-style-nocturne.artist-page-exhibitions{background:var(--gallery-background);color:var(--gallery-text)}
+.artist-style-nocturne.artist-page-press{background:var(--gallery-background);color:var(--gallery-text)}
+.artist-style-nocturne.artist-page-contact{background:var(--gallery-background);color:var(--gallery-text)}
+.artist-style-nocturne.artist-page-home .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-nocturne.artist-page-about .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-nocturne.artist-page-exhibitions .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-nocturne.artist-page-press .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-nocturne.artist-page-contact .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-nocturne.artist-page-home .artist-image,.artist-style-nocturne.artist-page-home .artist-hero{background:transparent}
+.artist-style-nocturne.artist-page-about .artist-image,.artist-style-nocturne.artist-page-about .artist-hero{background:transparent}
+.artist-style-nocturne.artist-page-exhibitions .artist-image,.artist-style-nocturne.artist-page-exhibitions .artist-hero{background:transparent}
+.artist-style-nocturne.artist-page-press .artist-image,.artist-style-nocturne.artist-page-press .artist-hero{background:transparent}
+.artist-style-nocturne.artist-page-contact .artist-image,.artist-style-nocturne.artist-page-contact .artist-hero{background:transparent}
+.artist-style-nocturne.artist-page-home .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+.artist-style-nocturne.artist-page-about .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+.artist-style-nocturne.artist-page-exhibitions .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+.artist-style-nocturne.artist-page-press .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+.artist-style-nocturne.artist-page-contact .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+.artist.artist-style-nocturne.artist-page-home .artist-contact{background:var(--gallery-background)}
+.artist.artist-style-nocturne.artist-page-about .artist-contact{background:var(--gallery-background)}
+.artist.artist-style-nocturne.artist-page-exhibitions .artist-contact{background:var(--gallery-background)}
+.artist.artist-style-nocturne.artist-page-press .artist-contact{background:var(--gallery-background)}
+.artist.artist-style-nocturne.artist-page-contact .artist-contact{background:var(--gallery-background)}
+.artist-style-nocturne.artist-page-home .artist-contact-form :is(input,textarea){background:var(--gallery-background);color:var(--gallery-text);border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-about .artist-contact-form :is(input,textarea){background:var(--gallery-background);color:var(--gallery-text);border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-exhibitions .artist-contact-form :is(input,textarea){background:var(--gallery-background);color:var(--gallery-text);border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-press .artist-contact-form :is(input,textarea){background:var(--gallery-background);color:var(--gallery-text);border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-contact .artist-contact-form :is(input,textarea){background:var(--gallery-background);color:var(--gallery-text);border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-home .artist-contact-form :is(input,textarea):focus{border-color:var(--gallery-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--gallery-text) 25%,transparent)}
+.artist-style-nocturne.artist-page-about .artist-contact-form :is(input,textarea):focus{border-color:var(--gallery-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--gallery-text) 25%,transparent)}
+.artist-style-nocturne.artist-page-exhibitions .artist-contact-form :is(input,textarea):focus{border-color:var(--gallery-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--gallery-text) 25%,transparent)}
+.artist-style-nocturne.artist-page-press .artist-contact-form :is(input,textarea):focus{border-color:var(--gallery-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--gallery-text) 25%,transparent)}
+.artist-style-nocturne.artist-page-contact .artist-contact-form :is(input,textarea):focus{border-color:var(--gallery-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--gallery-text) 25%,transparent)}
+.artist-style-nocturne.artist-page-press .artist-press-quote{background:var(--gallery-text);color:var(--gallery-background)}
+.artist-style-nocturne.artist-page-press .artist-press-quote :is(blockquote,.artist-press-meta,.artist-press-meta a){color:var(--gallery-background)}
+.artist-style-nocturne.artist-page-press .artist-press-coverage{border-color:var(--artist-line)}
+.artist-style-nocturne.artist-page-press .artist-press-kit{background:var(--gallery-background)}
+.artist.artist-style-nocturne.artist-page-about .artist-copy-follow h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.05;letter-spacing:-.045em}
+
+
+
+.artist-style-panorama.artist-page-exhibitions .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-panorama.artist-page-press .artist-page-title{font-size:calc(clamp(46px,8vw,108px) * var(--artist-type-scale,1));line-height:1;letter-spacing:-.055em}
+.artist-style-panorama.artist-page-exhibitions .artist-image{background:var(--gallery-text)}
+.artist-style-panorama.artist-page-press .artist-image{background:var(--gallery-text)}
+.artist-style-panorama.artist-page-exhibitions .artist-image figcaption{color:var(--gallery-background)}
+.artist-style-panorama.artist-page-press .artist-image figcaption{color:var(--gallery-background)}
+.artist-style-panorama.artist-page-exhibitions .artist-hero{background:var(--gallery-text);color:var(--gallery-background)}
+.artist-style-panorama.artist-page-press .artist-hero{background:var(--gallery-text);color:var(--gallery-background)}
+.artist-style-panorama.artist-page-exhibitions .artist-hero .artist-copy-stack p{color:inherit;opacity:.88}
+.artist-style-panorama.artist-page-press .artist-hero .artist-copy-stack p{color:inherit;opacity:.88}
+.artist-style-panorama.artist-page-exhibitions .artist-hero a{color:inherit}
+.artist-style-panorama.artist-page-press .artist-hero a{color:inherit}
+.artist-style-panorama.artist-page-exhibitions .artist-hero .artist-copy-follow{border-color:color-mix(in srgb,var(--gallery-background) 30%,transparent)}
+.artist-style-panorama.artist-page-press .artist-hero .artist-copy-follow{border-color:color-mix(in srgb,var(--gallery-background) 30%,transparent)}
+.artist-style-panorama.artist-page-exhibitions .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.06;letter-spacing:-.045em}
+.artist-style-panorama.artist-page-press .artist-hero h2{font-size:calc(clamp(40px,6vw,76px) * var(--artist-type-scale,1));line-height:1.06;letter-spacing:-.045em}
+.artist-style-panorama.artist-page-exhibitions .artist-hero .artist-copy-stack h2{color:inherit}
+.artist-style-panorama.artist-page-press .artist-hero .artist-copy-stack h2{color:inherit}
+.artist-style-panorama.artist-page-exhibitions .artist-hero .artist-copy-follow h2{font-size:calc(clamp(28px,4vw,46px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-press .artist-hero .artist-copy-follow h2{font-size:calc(clamp(28px,4vw,46px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-text>h2{font-size:calc(clamp(36px,5vw,64px) * var(--artist-type-scale,1));line-height:1.08;letter-spacing:-.035em}
+.artist-style-panorama.artist-page-press .artist-text>h2{font-size:calc(clamp(36px,5vw,64px) * var(--artist-type-scale,1));line-height:1.08;letter-spacing:-.035em}
+.artist-style-panorama.artist-page-exhibitions .artist-text-style-quote{background:var(--gallery-text);color:var(--gallery-background);font-size:calc(clamp(30px,4vw,56px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-press .artist-text-style-quote{background:var(--gallery-text);color:var(--gallery-background);font-size:calc(clamp(30px,4vw,56px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-text-style-quote p,.artist-style-panorama.artist-page-exhibitions .artist-text-style-quote a{color:inherit}
+.artist-style-panorama.artist-page-press .artist-text-style-quote p,.artist-style-panorama.artist-page-press .artist-text-style-quote a{color:inherit}
+.artist-style-panorama.artist-page-exhibitions .artist-text-style-quote p{font-size:calc(clamp(30px,4vw,56px) * var(--artist-body-scale,1));line-height:1.2}
+.artist-style-panorama.artist-page-press .artist-text-style-quote p{font-size:calc(clamp(30px,4vw,56px) * var(--artist-body-scale,1));line-height:1.2}
+.artist-style-panorama.artist-page-exhibitions .artist-section-title{font-size:calc(clamp(32px,4vw,52px) * var(--artist-type-scale,1));letter-spacing:-.04em}
+.artist-style-panorama.artist-page-press .artist-section-title{font-size:calc(clamp(32px,4vw,52px) * var(--artist-type-scale,1));letter-spacing:-.04em}
+.artist-style-panorama.artist-page-exhibitions .artist-featured-works .artist-grid h2{font-weight:400;font-size:calc(28px * var(--artist-type-scale,1));line-height:1.2;font-family:var(--gallery-heading)}
+.artist-style-panorama.artist-page-press .artist-featured-works .artist-grid h2{font-weight:400;font-size:calc(28px * var(--artist-type-scale,1));line-height:1.2;font-family:var(--gallery-heading)}
+.artist-style-panorama.artist-page-exhibitions .artist-press-quote{background:var(--gallery-text);color:var(--gallery-background)}
+.artist-style-panorama.artist-page-press .artist-press-quote{background:var(--gallery-text);color:var(--gallery-background)}
+.artist-style-panorama.artist-page-exhibitions .artist-press-quote blockquote{font-size:calc(clamp(28px,3.9vw,51px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-press .artist-press-quote blockquote{font-size:calc(clamp(28px,3.9vw,51px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-press-meta{color:inherit}
+.artist-style-panorama.artist-page-press .artist-press-meta{color:inherit}
+.artist-style-panorama.artist-page-exhibitions .artist-press-meta a{color:inherit}
+.artist-style-panorama.artist-page-press .artist-press-meta a{color:inherit}
+.artist-style-panorama.artist-page-exhibitions .artist-press-mentions li{font-size:calc(30px * var(--artist-body-scale,1))}
+.artist-style-panorama.artist-page-press .artist-press-mentions li{font-size:calc(30px * var(--artist-body-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-press-kit{background:none}
+.artist-style-panorama.artist-page-press .artist-press-kit{background:none}
+
+
+@media(max-width:700px){.artist-style-panorama.artist-page-exhibitions .artist-hero h2{font-size:calc(clamp(32px,9vw,48px) * var(--artist-type-scale,1))}.artist-style-panorama.artist-page-press .artist-hero h2{font-size:calc(clamp(32px,9vw,48px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-press-quote blockquote{font-size:calc(clamp(26px,6.5vw,30px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-press .artist-press-quote blockquote{font-size:calc(clamp(26px,6.5vw,30px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-exhibitions .artist-page-title{font-size:calc(clamp(40px,12vw,60px) * var(--artist-type-scale,1))}
+.artist-style-panorama.artist-page-press .artist-page-title{font-size:calc(clamp(40px,12vw,60px) * var(--artist-type-scale,1))}
+}
+
+.artist-style-panorama.artist-page-about .artist-hero h2{font-size:calc(clamp(34px,4vw,54px) * var(--artist-type-scale,1));line-height:1.1;letter-spacing:-.035em}
+.artist-style-panorama.artist-page-exhibitions .artist-image{background:transparent}
+.artist-style-panorama.artist-page-exhibitions .artist-image figcaption{color:var(--artist-muted)}
+.artist-style-panorama.artist-page-exhibitions .artist-page-item[data-block=Text]:nth-child(2) p{font-weight:400;font-size:calc(20px * var(--artist-body-scale,1));line-height:1.75;font-family:var(--gallery-body);color:var(--gallery-text)}

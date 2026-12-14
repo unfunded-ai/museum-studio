@@ -1,0 +1,121 @@
+/* Studio Today alignment grid.
+   Loaded after studio-dashboard.css and scoped to the artist dashboard only. */
+
+/* Every building block owns its content height. */
+.studio-home-upper,
+.studio-home-three,
+.studio-home-bottom,
+.studio-home-lower-layout,
+.studio-home-lower-left,
+.studio-home-lower-right,
+.studio-home-lower-top,
+.studio-home-lower-recent {
+  align-items: start;
+  align-content: start;
+}
+
+.studio-home-upper > *,
+.studio-home-three > *,
+.studio-home-bottom > *,
+.studio-home-lower-layout > *,
+.studio-home-lower-left > *,
+.studio-home-lower-right > *,
+.studio-home-lower-top > *,
+.studio-home-lower-recent > * {
+  align-self: start;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* The lower dashboard is two independent vertical stacks, but the visible
+   desktop geometry is still one exact three-column grid. The right stack spans
+   two tracks and stretches fully, so its two nested columns are exactly the
+   same width as the left track. */
+.studio-home-lower-layout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.studio-home-lower-left {
+  grid-column: span 1;
+  display: flex !important;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 !important;
+}
+
+.studio-home-lower-right {
+  grid-column: span 2;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+
+.studio-home-lower-top {
+  display: grid !important;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px;
+  margin: 0 !important;
+}
+
+.studio-home-lower-recent {
+  display: block !important;
+  width: 100%;
+  margin: 0 !important;
+}
+
+.studio-home-lower-left > .dash-card,
+.studio-home-lower-top > .dash-card,
+.studio-home-lower-recent > .dash-card {
+  width: 100%;
+  margin: 0 !important;
+}
+
+@media (min-width: 1041px) {
+  .studio-home-upper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .studio-home-upper > .dash-attention {
+    grid-column: span 2;
+  }
+
+  .studio-home-upper > .studio-home-activity {
+    grid-column: span 1;
+  }
+
+  .studio-home-upper.is-no-attention > .studio-home-activity {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1040px) {
+  .studio-home-lower-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-home-lower-left,
+  .studio-home-lower-right {
+    grid-column: span 1;
+  }
+  .studio-home-lower-top {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .studio-home-lower-layout {
+    grid-template-columns: 1fr;
+  }
+  .studio-home-lower-left,
+  .studio-home-lower-right {
+    grid-column: auto;
+  }
+}

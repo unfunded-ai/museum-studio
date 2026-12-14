@@ -1,0 +1,14 @@
+# Secret scanning rules. Uses gitleaks' default rules, plus a short list of
+# known fake values that tests use on purpose (they are not real keys).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake keys used by tests"
+regexes = [
+  '''sk_test_51SecretKeyValue000XYZ''',
+  '''sk_test_overprivileged123''',
+  '''rk_test_environmentonly123''',
+  '''0123456789abcdef0123456789abcdef0123456789abcdef''',
+  '''(sk|rk)_(test|live)_abcdefghijklmnopqrstuvwxyz''',
+]

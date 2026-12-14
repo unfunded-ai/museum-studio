@@ -1,0 +1,353 @@
+file	label	step_or_note	result_10dec
+accepted_offer_sale_form_runtime_test.js	keep		
+accepted_offer_sales_database_test.php	keep		pass
+account_signin_card_contract_test.php	keep		pass
+ai_contract_test.php	keep		pass
+alex_rowan_full_demo_browser_test.cjs	keep		
+artwork_action_layout_contract_test.php	keep		pass
+artwork_ai_capacity_database_test.php	keep		pass
+artwork_ai_database_test.php	keep		pass
+artwork_ai_finish_regression_test.php	keep		pass
+artwork_copy_database_test.php	keep		pass
+artwork_delete_confirmation_test.php	keep		pass
+artwork_delete_footer_browser_fixture.php	not-a-test	helper used by other tests	
+artwork_delete_footer_browser_test.cjs	keep		
+artwork_delete_footer_contract_test.php	keep		pass
+artwork_hero_geometry_browser_test.cjs	keep		
+artwork_image_alignment_contract_test.php	keep		pass
+artwork_image_modal_browser_test.cjs	keep		
+artwork_import_images_database_test.php	keep		pass
+artwork_new_upload_too_large_browser_fixture.php	not-a-test	helper used by other tests	
+artwork_new_upload_too_large_browser_test.cjs	keep		
+artwork_new_upload_too_large_runtime_test.php	keep		pass
+artwork_perspective_load_browser_test.cjs	keep		
+artwork_readiness_visibility_test.php	keep		pass
+artwork_recovery_browser_test.cjs	keep		
+artwork_recovery_contract_test.php	keep		pass
+artwork_recovery_database_test.php	keep		pass
+artwork_refused_image_keeps_form_http_test.php	keep		pass
+artwork_sale_state_database_test.php	keep		pass
+artwork_sale_state_render_test.php	keep		pass
+artwork_settings_contract_test.php	keep		pass
+artwork_work_heading_browser_test.cjs	keep		
+audit_regression_contract_test.php	keep		pass
+catalogue_order_test.cjs	keep		
+catalogue_public_order_test.php	keep		pass
+certificate_design_contract_test.php	keep		pass
+certificate_website_test.php	keep		pass
+checkout_pause_notice_database_test.php	keep		pass
+checkout_step_contract_test.php	keep		pass
+cms_delete_confirmations_browser_test.cjs	keep		
+cms_regional_integration_test.php	keep		pass
+collector_offers_database_test.php	keep		pass
+commission_jobs_database_test.php	keep		pass
+commission_journal_contract_test.php	keep		pass
+commission_journal_database_test.php	keep		pass
+commission_page_contract_test.php	keep		pass
+cross_studio_contact_test.php	keep		pass
+destructive_alert_dialog_contract_test.php	keep		pass
+editor_design_contract_test.php	keep		pass
+email_delivery_webhook_test.php	keep		pass
+field_help_icons_test.php	keep		pass
+front_door_http_test.php	keep		pass
+full_product_contract_test.php	keep		pass
+gallery_filters_contract_test.php	keep	artist public gallery filters (not the old Gallery product)	pass
+getting_started_removed_test.php	keep		pass
+government_tax_database_test.php	keep		pass
+government_tax_importer_test.php	keep		pass
+government_tax_maine_statute_test.php	keep		pass
+government_tax_quote_test.php	keep		pass
+government_tax_schema_contract_test.php	keep		pass
+government_tax_source_registry_test.php	keep		pass
+government_tax_state_adapters_test.php	keep		pass
+government_tax_streamlined_test.php	keep		pass
+government_tax_update_cli_test.php	keep		pass
+government_tax_update_database_test.php	keep		pass
+government_tax_zero_state_test.php	keep		pass
+help_alignment_visual_test.js	keep		
+help_icons_skip_tab_browser_test.cjs	keep		
+honesty_fixes_contract_test.php	keep		pass
+import_grayscale_image_test.php	keep		pass
+import_image_validator_test.php	keep		pass
+import_mapping_resume_test.php	keep		pass
+import_media_contract_test.php	keep		pass
+import_media_database_scenarios.php	keep		pass
+import_media_image_test.php	keep		pass
+import_media_store_test.py	keep		
+import_operation_journal_test.php	keep		pass
+import_private_storage_test.php	keep		pass
+import_provider_contract_test.php	keep		pass
+import_provider_fixture_test.php	keep		pass
+import_provider_manifest_test.php	keep		pass
+import_remote_fetch_test.php	keep		pass
+import_spreadsheet_test.php	keep		pass
+import_undo_dialog_runtime_test.cjs	keep		
+import_url_pipe_separator_test.php	keep		pass
+import_url_queue_test.php	keep		pass
+inquiry_open_on_phone_test.php	keep		pass
+inventory_id_skip_used_database_test.php	keep		pass
+invoice_business_address_contract_test.php	keep		pass
+invoice_issuance_worker_fixture.php	not-a-test	helper used by other tests	
+invoice_preparation_validation_test.php	keep		pass
+invoice_tax_details_browser_test.cjs	keep		
+invoice_tax_details_test.php	keep		pass
+invoice_tax_document_database_test.php	keep		pass
+launch_password_reset_email_test.php	keep		pass
+login_brand_contract_test.php	keep		pass
+login_expired_form_runtime_test.php	keep		pass
+lookbook_artist_host_test.php	keep		pass
+lookbook_film_flow_contract_test.php	keep		pass
+lookbook_header_actions_contract_test.php	keep		pass
+lookbook_host_tenant_test.php	keep		pass
+lookbook_send_messages_test.php	keep		pass
+lookbook_share_confirmation_test.php	keep		pass
+lookbook_share_controls_runtime_test.js	keep		
+lookbook_share_database_test.php	keep		pass
+lookbook_share_render_test.php	keep		pass
+lookbook_share_save_runtime_test.php	keep		pass
+media_profile_setting_test.php	keep		pass
+message_reply_from_any_email_database_test.php	keep		pass
+message_reply_quote_styles_test.php	keep		pass
+message_threads_contract_test.php	keep		pass
+message_threads_database_test.php	keep		pass
+microsite_admin_test.php	keep		pass
+microsite_app_browser_test.cjs	keep		
+microsite_canonical_runtime_test.php	keep		pass
+microsite_contact_browser_test.cjs	keep		
+microsite_contact_test.php	keep		pass
+microsite_data_test.php	keep		pass
+microsite_design_actions_browser_test.cjs	keep		
+microsite_design_browser_test.cjs	keep		
+microsite_design_editor_css_test.mjs	keep		
+microsite_design_own_pages_browser_test.cjs	keep		
+microsite_design_own_pages_contract_test.php	keep		pass
+microsite_design_reset_browser_test.cjs	keep		
+microsite_design_reset_contract_test.php	keep		pass
+microsite_design_reset_test.mjs	keep		
+microsite_direct_design_test.php	keep		pass
+microsite_default_examples_private_test.php	keep		
+microsite_domains_test.php	keep		pass
+microsite_editor_browser_test.cjs	keep		
+microsite_editor_model_test.mjs	keep		
+microsite_editor_rebuild_browser_test.cjs	keep		
+microsite_editor_usability_browser_test.cjs	keep		
+microsite_email_links_browser_test.cjs	keep		
+microsite_email_links_contract_test.php	keep		pass
+microsite_email_links_test.mjs	keep		
+microsite_fine_type_test.php	keep		pass
+microsite_handles_focus_browser_test.cjs	keep		
+microsite_host_test.php	keep		pass
+microsite_image_text_continuation_test.php	keep		pass
+microsite_images_test.php	keep		pass
+microsite_links_browser_test.cjs	keep		
+microsite_live_media_test.php	keep		pass
+microsite_logo_browser_test.cjs	keep		
+microsite_logo_test.php	keep		pass
+microsite_menu_size_browser_test.cjs	keep		
+microsite_mobile_navigation_browser_test.cjs	keep		
+microsite_no_added_email_contract_test.php	keep		pass
+microsite_page_photos_browser_test.cjs	keep		
+microsite_page_templates_browser_test.cjs	keep		
+microsite_palette_footer_browser_test.cjs	keep		
+microsite_press_browser_test.cjs	keep		
+microsite_press_test.php	keep		pass
+microsite_preview_refinements_browser_test.cjs	keep		
+microsite_public_test.php	keep		pass
+microsite_quote_editor_browser_test.cjs	keep		
+microsite_simple_editing_browser_test.cjs	keep		
+microsite_site_design_ownership_browser_test.cjs	keep		
+microsite_social_test.php	keep		pass
+microsite_style_compatibility_test.php	keep		pass
+microsite_template_visual_review.cjs	keep		
+microsite_text_links_test.mjs	keep		
+microsite_text_links_test.php	keep		pass
+microsite_theme_parity_browser_test.cjs	keep		
+microsite_theme_parity_contract_test.php	keep		pass
+microsite_theme_parity_step2_browser_test.cjs	keep		
+microsite_theme_parity_step2_contract_test.php	keep		pass
+microsite_unsaved_preview_test.php	keep		pass
+microsite_warm_paper_hero_browser_test.cjs	keep		
+microsite_webp_delivery_test.php	keep		pass
+microsite_webp_test.php	keep		pass
+microsite_work_name_browser_test.cjs	keep		
+microsite_work_pagination_browser_fixture.php	not-a-test	helper used by other tests	
+microsite_work_pagination_browser_test.cjs	keep		
+microsite_work_pagination_render_test.php	keep		pass
+microsite_work_pagination_test.php	keep		pass
+microsite_work_preview_style_browser_test.cjs	keep		
+migration_contract_test.php	keep		pass
+migration_database_test.php	keep		pass
+migration_measurement_units_test.php	keep		pass
+migration_upload_regression_database_test.php	keep		pass
+mobile_layout_contract_test.php	keep		pass
+mysql_migration_portability_test.php	keep		pass
+new_works_first_test.php	keep		pass
+no_browser_popups_browser_test.cjs	keep		
+no_browser_popups_contract_test.php	keep		pass
+sender_and_links_no_author_host_test.php	keep		pass
+payment_checkout_browser_cli.js	keep		
+payment_checkout_browser_fixture.php	not-a-test	helper used by other tests	
+payment_checkout_browser_test.cjs	keep		
+payment_checkout_buyer_name_contract_test.php	keep		pass
+payment_checkout_database_test.php	keep		pass
+payment_checkout_inherited_shipping_test.php	keep		pass
+payment_checkout_public_contract_test.php	keep		pass
+payment_checkout_service_test.php	keep		pass
+payment_checkout_thanks_contract_test.php	keep		pass
+payment_department_database_test.php	keep		pass
+payment_department_lifecycle_test.php	keep		pass
+payment_department_schema_contract_test.php	keep		pass
+payment_department_store_test.php	keep		pass
+payment_department_ui_contract_test.php	keep		pass
+payment_department_ui_model_test.php	keep		pass
+payment_foundation_wiring_test.php	keep		pass
+payment_http_test.php	keep		pass
+payment_onboarding_clarity_test.php	keep		pass
+payment_provider_adapter_contract_test.php	keep		pass
+payment_provider_selection_contract_test.php	keep		pass
+payment_redirect_form_policy_contract_test.php	keep		pass
+payment_security_test.php	keep		pass
+payment_step_up_contract_test.php	keep		pass
+payment_tax_gate_browser_cli.js	keep		
+payment_tax_snapshot_provider_contract_test.php	keep		pass
+paypal_payment_adapter_test.php	keep		pass
+people_actions_contract_test.php	keep		pass
+phase0_contract_test.php	keep		pass
+phase0_database_test.php	keep		pass
+phone_works_price_contract_test.php	keep		pass
+plan_access_requests_database_test.php	keep		pass
+private_import_cleanup_test.py	keep		
+private_price_refund_release_contract_test.php	keep		pass
+private_share_media_contract_test.php	keep		pass
+profile_photo_control_runtime_test.php	keep		pass
+profile_photo_removal_runtime_test.php	keep		pass
+profile_photo_upload_browser_fixture.php	not-a-test	helper used by other tests	
+profile_photo_upload_browser_test.cjs	keep		
+public_artwork_trust_details_test.php	keep		pass
+public_outcomes_harness.php	not-a-test	helper used by other tests	
+public_page_cache_contract_test.php	keep		pass
+public_page_cache_hosting_test.php	keep		pass
+public_page_cache_http_test.py	keep		
+public_page_cdn_share_test.php	keep		pass
+public_price_confirmation_http_test.php	keep		pass
+public_privacy_contract_test.php	keep		pass
+queued_studio_refinements_browser_test.cjs	keep		
+record_partial_email_contract_test.php	keep		pass
+record_tabs_contract_test.php	keep		pass
+record_tabs_partial_navigation_test.php	keep		pass
+regional_formats_contract_test.php	keep		pass
+retired_commission_requests_contract_test.php	keep		pass
+sale_film_flow_contract_test.php	keep		pass
+sales_action_alignment_contract_test.php	keep		pass
+sales_archive_contract_test.php	keep		pass
+sales_dialog_runtime_test.js	keep		
+sample_about_layout_test.php	keep		pass
+sample_artwork_thumbnail_browser_test.cjs	keep		
+sample_exhibitions_text_layout_test.php	keep		pass
+sample_home_selected_format_test.php	keep		pass
+sample_image_conversion_test.php	keep		pass
+sample_perspective_thumbnail_test.php	keep		pass
+sample_runtime_fixture.php	not-a-test	helper used by other tests	
+sample_upload_provenance_test.php	keep		pass
+search_places_contract_test.php	keep		pass
+search_places_every_feature_test.php	keep		pass
+secondary_currency_browser_fixture.php	not-a-test	helper used by other tests	
+secondary_currency_browser_test.cjs	keep		
+secondary_currency_contract_test.php	keep		pass
+secondary_currency_settings_browser_fixture.php	not-a-test	helper used by other tests	
+secondary_currency_settings_test.php	keep		pass
+secondary_currency_worker_config_test.php	keep		pass
+selling_paper_save_contract_test.php	keep		pass
+selling_settings_contract_test.php	keep		pass
+settings_drawer_audit_fixture.php	not-a-test	helper used by other tests	
+setup_closed_after_install_http_test.php	keep		pass
+setup_screen_http_test.php	keep		pass
+shipping_price_list_test.php	keep		pass
+shipping_pricing_browser_fixture.php	not-a-test	helper used by other tests	
+shipping_pricing_browser_test.js	keep		
+shipping_pricing_contract_test.php	keep		pass
+shipping_pricing_database_test.php	keep		pass
+small_mismatches_issue_647_test.php	keep		pass
+sold_artwork_browser_test.cjs	keep		
+status_notice_test.php	keep		pass
+studio_audit_browser_fixture.php	not-a-test	helper used by other tests	
+studio_audit_polish_database_test.php	keep		pass
+studio_audit_ui_browser_test.cjs	keep		
+studio_audit_workflows_browser_test.cjs	keep		
+studio_backup_complete_media_contract_test.php	keep		pass
+studio_backup_runtime_test.php	keep		pass
+studio_backup_settings_test.php	keep		pass
+studio_button_scale_contract_test.php	keep		pass
+studio_card_and_delete_browser_test.cjs	keep		
+studio_cms_styles_browser_test.js	keep		
+studio_content_width_contract_test.php	keep		pass
+studio_crash_alert_test.php	keep		pass
+studio_crash_browser_test.cjs	keep		
+studio_crash_contract_test.php	keep		pass
+studio_crash_fixture.php	not-a-test	helper used by other tests	
+studio_dashboard_alignment_contract_test.php	keep		pass
+studio_db_connect_retry_test.php	keep		pass
+studio_export_download_database_test.php	keep		pass
+studio_identity_test.php	keep		pass
+studio_legal_links_contract_test.php	keep		pass
+studio_logo_kit_test.php	keep		pass
+studio_maintenance_contract_test.php	keep		pass
+studio_media_security_browser_fixture.php	not-a-test	helper used by other tests	
+studio_media_security_browser_test.cjs	keep		
+studio_media_security_contract_test.php	keep		pass
+studio_media_security_database_test.php	keep		pass
+artwork_ai_copy_contract_test.php	keep		pass
+studio_optimistic_lock_browser_test.cjs	keep		
+studio_optimistic_lock_database_test.php	keep		pass
+studio_page_purpose_browser_test.cjs	keep		
+studio_page_purpose_contract_test.php	keep		pass
+studio_record_exports_database_test.php	keep		pass
+studio_rentals_checkout_test.php	keep		pass
+studio_rentals_database_test.php	keep		pass
+studio_sales_right_rail_help_contract_test.php	keep		pass
+studio_security_auth_test.php	keep		pass
+studio_security_bootstrap_runtime_test.php	keep		pass
+studio_security_database_test.php	keep		pass
+studio_security_headers_test.php	keep		pass
+studio_security_migration_order_test.php	keep		pass
+studio_tax_declared_rate_test.php	keep		pass
+studio_tax_international_contract_test.php	keep		pass
+studio_tax_international_database_test.php	keep		pass
+studio_tax_international_wiring_contract_test.php	keep		pass
+studio_tax_profile_browser_cli.js	keep		
+studio_tax_profile_browser_fixture.php	not-a-test	helper used by other tests	
+studio_tax_profile_browser_test.cjs	keep		
+studio_tax_profile_database_test.php	keep		pass
+studio_tax_profile_schema_contract_test.php	keep		pass
+studio_tax_profile_service_test.php	keep		pass
+studio_tax_profile_store_test.php	keep		pass
+studio_tax_profile_ui_contract_test.php	keep		pass
+studio_tax_settings_wiring_test.php	keep		pass
+studio_timezone_requests_database_test.php	keep		pass
+studio_timezone_test.php	keep		pass
+studio_today_numbers_test.php	keep		pass
+studio_universal_tabs_contract_test.php	keep		pass
+studio_us_copy_test.php	keep		pass
+studio_vat_included_price_test.php	keep		pass
+studio_wide_shell_browser_test.cjs	keep		
+tax_rate_after_move_database_test.php	keep		pass
+tax_rule_label_length_contract_test.php	keep		pass
+today_dashboard_visual_contract_test.php	keep		pass
+ui_consistency_contract_test.php	keep		pass
+universal_search_contract_test.php	keep		pass
+universal_search_database_test.php	keep	needs an empty database named studio_ops_test (the test runner creates it)	pass
+visit_inquiry_browser_test.cjs	keep		
+visit_inquiry_seed.php	not-a-test	seed script for screenshots; move out of tests/ in Phase 4	fail
+visit_presentation_contract_test.php	keep		pass
+wall_view_contract_test.php	keep		pass
+wall_view_database_test.php	keep		pass
+website_editor_acceptance_fixture.php	not-a-test	helper used by other tests	
+words_review_clarity_database_test.php	keep		pass
+words_review_no_native_popups_browser_test.cjs	keep		
+public_gallery_runtime_test.php	keep		
+no_public_signup_test.php	keep		
+built_in_mail_database_test.php	keep		
+own_address_http_test.php	keep		
+paypal_own_codes_test.php	keep	PayPal with the artist's own codes	pass
+setup_code_http_test.php	keep		
+private_data_folder_test.php	keep	one private data folder: root, shield, sub-paths	

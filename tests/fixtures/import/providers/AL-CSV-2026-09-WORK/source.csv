@@ -1,0 +1,3 @@
+Artist,Stock number,Title,Year,Medium,Dimensions,Artwork type,Availability,Retail currency,Retail price,Commentary or description,Images
+Ada Example,AL-001,Blue Field,2024,Oil on linen,100 x 80 cm,Painting,Available,USD,1200,A synthetic work used to verify the published Artlogic headings,blue-field.jpg
+Ada Example,AL-002,Red Field,2025,Pigment on paper,40 x 30 cm,Work on paper,Reserved,EUR,900,A second synthetic work,red-field.jpg;red-field-detail.jpg

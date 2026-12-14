@@ -1,0 +1,12 @@
+/* The Settings drawer displays the actual saved Website design, without competing controls. */
+.ms-shared-design .set-card-head{gap:16px;align-items:flex-start}
+.ms-shared-design .set-card-head>.set-btn{white-space:nowrap;flex-shrink:0}
+.ms-shared-design .ms-appearance-sample{min-height:0;padding:24px 20px;margin:20px 0;border:1px solid var(--artist-line);border-radius:5px}
+.ms-shared-design .ms-appearance-sample h2{font-family:var(--gallery-heading);font-size:26px;font-weight:400;line-height:1.25;margin:0 0 12px}
+.ms-shared-design .ms-appearance-sample p{font-family:var(--gallery-body);font-size:14px;line-height:1.6;margin:0 0 18px}
+.ms-shared-design .ms-appearance-sample .store-acquire{display:block;text-align:center;font-family:var(--gallery-body);font-size:11px;padding:14px 12px;min-height:44px;height:auto;line-height:1.4;letter-spacing:.1em}
+.ms-design-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:0}
+.ms-design-facts>div{min-width:0}.ms-design-facts dt{font:400 12px/1.5 Inter,Arial,sans-serif;color:#77736b;margin-bottom:3px}
+.ms-design-facts dd{display:flex;align-items:center;gap:7px;font:500 13px/1.5 Inter,Arial,sans-serif;margin:0;overflow-wrap:anywhere}
+.ms-design-facts i{width:13px;height:13px;border:1px solid #bbb7b0;border-radius:50%;flex-shrink:0}
+@media(max-width:420px){.ms-shared-design .set-card-head{flex-wrap:wrap}.ms-design-facts{gap:14px}}

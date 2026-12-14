@@ -1,0 +1,44 @@
+/* Existing app type, fields, buttons and People-selection colours. */
+.catalogue-arrange { margin:0 0 16px; border:1px solid #e2ded8; border-radius:10px; background:#fff; padding:16px; }
+.catalogue-arrange > summary { cursor:pointer; font-size:14px; font-weight:600; }
+.catalogue-arrange-body { padding-top:16px; }
+.catalogue-arrange h3 { margin:0 0 6px; font-size:16px; line-height:1.4; }
+.catalogue-arrange p { margin:0 0 14px; color:#6b665e; font-size:14px; line-height:1.5; }
+.catalogue-selection-tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.catalogue-selection-tools > strong { margin-right:auto; font-size:14px; }
+.catalogue-arrange .catalogue-selection-note { margin:10px 0 0; overflow-wrap:anywhere; }
+.catalogue-destination { margin-top:18px; padding-top:18px; border-top:1px solid #e2ded8; }
+.catalogue-arrange .catalogue-field { display:grid; gap:6px; margin:0 0 14px; font-size:14px; font-weight:600; color:#403d38; max-width:520px; }
+.catalogue-arrange .catalogue-field :is(input,select) { margin:0; width:100%; min-width:0; }
+.catalogue-arrange .catalogue-order-review { margin:16px 0 6px; color:#1a1a19; font-weight:600; overflow-wrap:anywhere; }
+.catalogue-order-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.catalogue-arrange [hidden], [data-works-order-form] .works-order-action[hidden], [data-works-order-form] .works-order-action:has(> button[hidden]), [data-works-order-form] .works-tools button[hidden] { display:none!important; }
+.catalogue-work-title { min-width:0; }
+.catalogue-order-select { display:none!important; }
+.is-arranging .catalogue-work-title { display:flex!important; align-items:flex-start; gap:10px; }
+.is-arranging .catalogue-work-title > a { min-width:0; }
+.is-arranging .artwork-name > small { padding-left:30px; }
+.is-arranging .catalogue-order-select { display:flex!important; flex:none; align-items:center; justify-content:center; margin:0!important; width:20px; height:20px; cursor:pointer; }
+.is-arranging .catalogue-order-select input[type=checkbox] { width:17px!important; height:17px!important; min-height:17px!important; margin:0!important; padding:0!important; flex:none; accent-color:#1a1a19!important; cursor:pointer; }
+.is-arranging .catalogue-order-select input:focus-visible { outline:2px solid #1a1a19; outline-offset:3px; }
+.is-arranging [data-work-row].is-order-selected { background:#fdf5f0; }
+.is-arranging .artwork-drag { visibility:hidden; }
+.catalogue-anchor-results { display:grid; gap:8px; margin-top:12px; max-width:520px; }
+body.app-page .catalogue-arrange .catalogue-anchor-choice { display:flex!important; align-items:center!important; gap:12px!important; padding:10px!important; width:100%; min-width:0; border:1px solid #e2ded8!important; border-radius:8px!important; background:#fff!important; color:#1a1a19!important; text-align:left!important; cursor:pointer; }
+body.app-page .catalogue-arrange .catalogue-anchor-choice[aria-pressed=true] { border-color:#1a1a19!important; background:#f4f2ef!important; }
+.catalogue-anchor-choice > span:last-child { display:grid; gap:3px; min-width:0; }
+.catalogue-anchor-choice strong { font-size:14px; overflow-wrap:anywhere; }
+.catalogue-anchor-choice small { color:#6b665e; font-size:13px; }
+.catalogue-anchor-thumb { display:grid; place-items:center; width:42px; height:42px; flex:none; overflow:hidden; border-radius:6px; background:#f4f2ef; }
+.catalogue-anchor-thumb img { width:100%; height:100%; object-fit:cover; }
+.catalogue-anchor-thumb svg { width:22px; height:22px; }
+body.app-page .catalogue-order-actions [data-order-save] { background:#b0400d!important; color:#fff!important; border:1px solid #b0400d!important; }
+body.app-page .catalogue-order-actions [data-order-save]:disabled { background:#e6e2dc!important; color:#6b665e!important; border-color:#e6e2dc!important; cursor:not-allowed; }
+html:has([data-works-order-form]) { min-width:0; }
+@media(max-width:720px) {
+  .catalogue-arrange { padding:14px; }
+  .catalogue-selection-tools > strong { width:100%; }
+  .catalogue-arrange button { min-height:44px!important; }
+  .is-arranging .catalogue-order-select { width:24px; min-height:24px; }
+  .is-arranging .catalogue-work-title { gap:6px; }
+}

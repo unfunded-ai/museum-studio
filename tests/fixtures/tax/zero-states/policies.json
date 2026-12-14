@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-09-01T00:00:00-07:00",
+  "policies": {
+    "DE": {
+      "official_url": "https://revenue.delaware.gov/business-tax-forms/doing-business-in-delaware/step-4-gross-receipts-taxes/",
+      "evidence": "Delaware does not impose a state or local sales tax."
+    },
+    "MT": {
+      "official_url": "https://revenue.mt.gov/taxes/general-sales-tax",
+      "evidence": "Montana does not have a general-use sales tax."
+    },
+    "NH": {
+      "official_url": "https://gc.nh.gov/rsa/html/V/78-D/78-D-1.htm",
+      "evidence": "The state of New Hampshire does not impose a sales tax on customers making purchases of goods and services in New Hampshire."
+    },
+    "OR": {
+      "official_url": "https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx",
+      "evidence": "Oregon doesn't have a general sales or use/transaction tax."
+    }
+  }
+}

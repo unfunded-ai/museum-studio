@@ -1,0 +1,6 @@
+handle,fieldType,name,visible,plainDescription,media,price,inventory,sku
+blue-field,PRODUCT,Blue Field,TRUE,A synthetic artwork product,,1200,IN_STOCK,BF-1
+blue-field,MEDIA,,,,https://images.example.test/blue-field.jpg,,,
+blue-field,MEDIA,,,,https://images.example.test/blue-field-detail.jpg,,,
+red-field,PRODUCT,Red Field,TRUE,A second synthetic artwork product,,900,OUT_OF_STOCK,RF-1
+red-field,MEDIA,,,,https://images.example.test/red-field.jpg,,,

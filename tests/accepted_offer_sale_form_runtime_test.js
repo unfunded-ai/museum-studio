@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+// Exercise the shipped form controller without a browser dependency.
+const source = fs.readFileSync(path.join(__dirname, '../public/assets/app-core.js'), 'utf8');
+const start = source.indexOf('/* The manual sale form opens in a window');
+const end = source.indexOf('/* Show and hide a password field. */', start);
+assert.ok(start >= 0 && end > start, 'Manual sale controller remains available');
+const listeners = {};
+const fields = Object.fromEntries(['artwork_id', 'private_price_id', 'contact_id', 'artwork_amount', 'shipping_amount', 'status'].map(name => [name, {value:'', addEventListener: (event, fn) => {listeners[event] = fn;}}]));
+const note = {hidden:true};
+const dialog = {querySelector: () => note};
+const offer = {private_price_id:'82', contact_id:'17', artwork_amount:'1250.50', shipping_amount:'123.45'};
+const form = {dataset:{saleOffers:JSON.stringify({'5':offer})}, elements:{namedItem:name => fields[name]}, closest:() => dialog};
+vm.runInNewContext(source.slice(start, end), {document:{querySelector:() => form}});
+listeners.change({target:{value:'5'}});
+for (const [key,value] of Object.entries(offer)) assert.equal(fields[key].value,value,`Choosing accepted work fills ${key}`);
+assert.equal(fields.status.value,'unpaid','Offer acceptance alone is not marked paid');
+assert.equal(note.hidden,false,'Artist can see why the details were filled');
+listeners.change({target:{value:'6'}});
+for (const key of Object.keys(offer)) assert.equal(fields[key].value,'',`Changing work clears old ${key}`);
+assert.equal(note.hidden,true);
+assert.equal(fields.status.value,'paid','Ordinary in-person sale default is preserved');
+const modules=fs.readFileSync(path.join(__dirname,'../public/app/modules.php'),'utf8');
+assert.ok(modules.includes('id="record-a-sale"') && modules.includes('data-dialog-open="record-a-sale"'),'The header button opens the sale window');
+const actions=fs.readFileSync(path.join(__dirname,'../public/assets/csp-actions.js'),'utf8');
+assert.ok(actions.includes('location.hash') && actions.includes('data-auto-open'),'Links ending in #record-a-sale and filled-in offers open the window on arrival');
+const record=fs.readFileSync(path.join(__dirname,'../public/app/record.php'),'utf8');
+assert.equal((record.match(/url\('sales',\s*\['artwork_id'=>\$(?:artworkId|id)\]\)\.'#record-a-sale'/g)||[]).length,2,'Both artwork sale shortcuts target the form');
+console.log('Accepted offer form selection, clearing, payment default and both artwork shortcuts passed.');

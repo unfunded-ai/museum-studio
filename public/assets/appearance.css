@@ -1,0 +1,27 @@
+/* Public appearance settings, isolated from the logged-in application. */
+html{background:var(--gallery-background)}
+body.public-gallery{background:var(--gallery-background);color:var(--gallery-text)}
+.gallery-shell{max-width:var(--gallery-max-width);color:var(--gallery-text);background:var(--gallery-background)}
+.gallery-grid{grid-template-columns:repeat(var(--gallery-columns),minmax(0,1fr));gap:var(--gallery-row-gap) var(--gallery-column-gap)}
+.gallery-work img,.gallery-image-empty{aspect-ratio:var(--gallery-image-ratio);object-fit:var(--gallery-image-fit)}
+.gallery-image-as-shot .gallery-work img{height:auto;aspect-ratio:auto;object-fit:contain}
+.gallery-image-as-shot .gallery-image-empty{aspect-ratio:4 / 5}
+.gallery-align-centred .gallery-work>div{text-align:center}
+.gallery-header a,.gallery-back,.gallery-work,.gallery-work h2,.store a,.store-foot a{color:var(--gallery-link)}
+.store{max-width:var(--gallery-max-width);background:var(--gallery-background);color:var(--gallery-text)}
+.public-gallery h1,.public-gallery h2,.store-also-title{font-family:var(--gallery-heading),Inter,sans-serif}
+.store-copy h1,.store-spec-value,.store-also-title{color:var(--gallery-text)}
+.store-main-image{aspect-ratio:var(--gallery-image-ratio)}
+.store-main-image img{object-fit:var(--gallery-image-fit)}
+.gallery-image-as-shot .store-main-image{aspect-ratio:auto}
+.gallery-image-as-shot .store-main-image img{height:auto;object-fit:contain}
+.store-also-image{aspect-ratio:var(--gallery-image-ratio)}
+.store-also-image img{object-fit:var(--gallery-image-fit)}
+.gallery-image-as-shot .store-also-image{aspect-ratio:auto}
+.gallery-image-as-shot .store-also-image img{height:auto;object-fit:contain}
+.store-acquire{background:var(--gallery-accent);border:1px solid var(--gallery-accent)}
+.gallery-button-solid .store a.store-acquire{color:#fff}
+.gallery-button-outlined .store-acquire{background:transparent;color:var(--gallery-accent)}
+.gallery-button-text .store-acquire{width:auto;padding:10px 0;background:transparent;color:var(--gallery-accent);border:0;border-bottom:1px solid var(--gallery-accent)}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gallery-grid{grid-template-columns:1fr}}

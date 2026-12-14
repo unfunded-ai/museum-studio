@@ -1,0 +1,62 @@
+/* Full local application QA. Runtime fixture credentials stay outside the repository. */
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+if(!process.env.MICROSITE_QA_FIXTURE)throw Error('Set MICROSITE_QA_FIXTURE to the disposable local fixture JSON');
+const fixture=JSON.parse(fs.readFileSync(process.env.MICROSITE_QA_FIXTURE,'utf8').replace(/^\uFEFF/,''));
+const origin=fixture.origin;if(!/^http:\/\/127\.0\.0\.1:8919$/.test(origin))throw Error('Only the disposable local application is allowed');
+const evidence=path.resolve(__dirname,'../docs/microsite-evidence/app-qa');fs.mkdirSync(evidence,{recursive:true});
+let checks=0;const check=(ok,label)=>{assert.ok(ok,label);checks++;console.log('PASS '+label);};
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});const contexts=[];const errors=[];const failedRequests=[];
+const fresh=async(account)=>{const context=await browser.newContext({viewport:{width:1440,height:1000}});contexts.push(context);const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failedRequests.push({url:r.url(),error:r.failure()?.errorText}));await page.goto(origin+'/?page=login');await page.locator('input[name="email"]').fill(account.email);await page.locator('input[name="password"]').fill(account.password);await Promise.all([page.waitForURL(u=>u.searchParams.get('page')!=='login'),page.getByRole('button',{name:/sign in/i}).click()]);return {context,page};};
+try{
+ const {context,page}=await fresh(fixture.artist);const anon=await browser.newContext();contexts.push(anon);
+ if(process.argv.includes('--status-only')){
+  await page.goto(origin+'/?page=microsite');
+  check(await page.locator('[data-site-page="about"]').getByText('Changes not published',{exact:true}).count()===1,'restored navigation-only label change is marked unpublished');
+  check(await page.locator('[data-site-page="exhibitions"]').getByText('Changes not published',{exact:true}).count()===1,'restored visibility change is marked unpublished');
+  await page.locator('.ms-history summary').click();await page.screenshot({path:path.join(evidence,'publication-history-restored.png'),fullPage:true});
+  check(errors.length===0&&failedRequests.length===0,'focused status refresh has no page errors or failed requests');
+  fs.writeFileSync(path.join(evidence,'status-regression.json'),JSON.stringify({checks,errors,failedRequests,at:new Date().toISOString()},null,2));return;
+ }
+ const editor=async(screen='home')=>{await page.goto(origin+'/?page=microsite&screen='+screen);await page.locator('#microsite-editor-data').waitFor({state:'attached'});return page.locator('#microsite-editor-data').evaluate(el=>JSON.parse(el.textContent));};
+ let boot=await editor();let site=boot.site;const stamp=Date.now().toString();const titleA='QA publication A '+stamp,titleB='QA publication B '+stamp;
+ const api=async(overrides={})=>{const response=await context.request.post(origin+'/?page=microsite-api',{data:{action:'save',csrf:boot.csrf,revision:site.revision,draft:site.draft,mode:'desktop',...overrides}});const json=await response.json();return {status:response.status(),...json};};
+ const live=async(slug=site.slug)=>anon.request.get(origin+'/?page=microsite-public&site='+encodeURIComponent(slug));
+ if(site.published===null)check((await live()).status()===404,'unpublished draft is inaccessible anonymously');
+ let draft=structuredClone(site.draft);draft.pages.home.content[0].props.heading=titleA;
+ let r=await api({draft});check(r.ok,'actual API saves draft');site=r.site;
+ await page.goto(origin+'/?page=microsite');await Promise.all([page.waitForURL(/page=microsite/),page.getByRole('button',{name:'Publish changes',exact:true}).click()]);await page.getByText('Your website changes are published.',{exact:true}).waitFor();
+ check((await (await live()).text()).includes(titleA),'browser publish exposes the saved draft to anonymous visitors');
+ const versionA=await page.locator('.ms-history input[name="version_id"]').first().inputValue();
+ boot=await editor();site=boot.site;draft=structuredClone(site.draft);draft.pages.home.content[0].props.heading=titleB;draft.navigation.find(n=>n.page==='about').label='Biography';draft.navigation.find(n=>n.page==='exhibitions').visible=false;
+ r=await api({draft});check(r.ok,'second draft and menu changes save');site=r.site;
+ let html=await (await live()).text();check(html.includes(titleA)&&!html.includes(titleB)&&!html.includes('>Biography<'),'draft content and navigation stay separate from live');
+ const preview=await context.newPage();await preview.goto(origin+'/'+r.preview_url.replace(/^\.\//,''));check((await preview.locator('body').innerText()).includes(titleB),'signed full-site preview shows saved draft');await preview.close();
+ await page.goto(origin+'/?page=microsite');await page.getByRole('button',{name:'Publish changes',exact:true}).click();await page.getByText('Your website changes are published.',{exact:true}).waitFor();html=await (await live()).text();check(html.includes(titleB)&&html.includes('>Biography<'),'browser publication updates content and renamed menu');
+ check((await anon.request.get(origin+'/?page=microsite-public&site='+site.slug+'&site_page=exhibitions')).status()===404,'hidden page is unavailable anonymously');
+ await page.locator('.ms-history summary').click();const restore=page.locator('.ms-history form').filter({has:page.locator('input[name="version_id"][value="'+versionA+'"]')});await restore.getByRole('button',{name:'Restore as draft',exact:true}).click();await page.getByText('Changes saved.',{exact:true}).waitFor();
+ check(await page.locator('[data-site-page="about"]').getByText('Changes not published',{exact:true}).count()===1,'restored navigation-only label change is marked unpublished');
+ check(await page.locator('[data-site-page="exhibitions"]').getByText('Changes not published',{exact:true}).count()===1,'restored visibility change is marked unpublished');
+ await page.locator('.ms-history summary').click();await page.screenshot({path:path.join(evidence,'publication-history-restored.png'),fullPage:true});
+ boot=await editor();site=boot.site;check(site.draft.pages.home.content[0].props.heading===titleA&&(await (await live()).text()).includes(titleB),'browser restore changes draft while keeping latest publication live');
+ const beforeRevision=site.revision;
+ r=await api({csrf:'invalid'});check(r.status===419&&!r.ok,'actual API rejects invalid CSRF');
+ r=await api({revision:beforeRevision-1});check(r.status===409&&!r.ok,'actual API rejects stale revision');
+ draft=structuredClone(site.draft);draft.pages.home.content[0].props.css='position:absolute';r=await api({draft});check(r.status===422&&!r.ok,'actual API rejects unsupported section props');
+ draft=structuredClone(site.draft);draft.pages.home.content.push({type:'Divider',props:{id:'mobile-added',hidden:false}});r=await api({draft,mode:'mobile'});check(r.status===422&&!r.ok,'phone API mode rejects added sections');
+ r=await api({studio_id:fixture.other.studio_id,draft:site.draft});check(r.ok&&r.site.studio_id===fixture.artist.studio_id,'caller-supplied tenant id cannot change authenticated tenant');site=r.site;
+ const other=await fresh(fixture.other);await other.page.goto(origin+'/?page=microsite&screen=home');const otherBoot=await other.page.locator('#microsite-editor-data').evaluate(e=>JSON.parse(e.textContent));draft=structuredClone(site.draft);draft.pages.home.content[0].props.media={kind:'artwork',id:otherBoot.works[0].id};r=await api({draft});check(r.status===422&&!r.ok,'foreign tenant artwork cannot enter draft');
+ const postForm=async(action,fields={})=>{await page.goto(origin+'/?page=microsite&screen=address');const csrf=await page.locator('input[name="csrf_token"]').first().inputValue().catch(()=>page.locator('input[name="csrf"]').first().inputValue());const revision=await page.locator('input[name="revision"]').first().inputValue();return context.request.post(origin+'/?page=microsite&screen=address',{form:{csrf_token:csrf,csrf,revision,action,...fields}});};
+ let form=await postForm('slug',{slug:'studio'});check((await form.text()).includes('Choose an available artist address'),'reserved subdomain rejected');
+ form=await postForm('slug',{slug:otherBoot.site.slug});check((await form.text()).includes('already reserved'),'other tenant address rejected');
+ const oldSlug=site.slug,newSlug='qa-app-'+stamp;form=await postForm('slug',{slug:newSlug});check(form.status()===200&&(await form.text()).includes(newSlug+'.museum.studio'),'unique address saves through actual HTTP form');site.slug=newSlug;
+ const old=await anon.request.get(origin+'/?page=microsite-public&site='+oldSlug+'&site_page=about',{maxRedirects:0});check(old.status()===301&&old.headers().location.includes(newSlug)&&old.headers().location.includes('site_page=about'),'old address redirects preserving destination page');
+ await page.goto(origin+'/?page=microsite&screen=address');await page.locator('input[name="hostname"]').fill('qa-'+stamp+'.example');await page.getByRole('button',{name:'Connect your domain',exact:true}).click();await page.getByText('Changes saved.',{exact:true}).waitFor();
+ const domainId=await page.locator('input[name="domain_id"]').first().inputValue().catch(()=>page.locator('.ms-domain input[name="domain_id"]').first().inputValue());
+ form=await postForm('canonical-domain',{domain_id:domainId});check((await form.text()).includes('Only a connected domain'),'pending domain cannot be selected as main address');
+ const viewer=await fresh(fixture.viewer);await viewer.page.goto(origin+'/?page=gallery');check(!(await viewer.page.locator('body').innerText()).includes('Fatal error'),'viewer Work page does not crash');check(await viewer.page.getByRole('link',{name:'Preview this page',exact:true}).count()===1,'viewer retains existing Work viewing');await viewer.page.goto(origin+'/?page=microsite');check(await viewer.page.getByRole('heading',{name:'Website is not available',exact:true}).count()===1,'viewer cannot access Website editing');
+ const gallery=await fresh(fixture.gallery);await gallery.page.goto(origin+'/?page=microsite');check(!(await gallery.page.locator('body').innerText()).includes('Your website pages'),'Gallery cannot enter artist Website editor');
+ check(errors.length===0,'no JavaScript page errors');const localFailures=failedRequests.filter(r=>r.url.startsWith(origin));check(localFailures.length===0,'no failed local browser requests');
+ fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify({checks,errors,failedRequests,at:new Date().toISOString(),scope:'Disposable local application; no production/email/payments'},null,2));console.log('Full application checks passed: '+checks);
+}catch(e){fs.writeFileSync(path.join(evidence,'failure.json'),JSON.stringify({error:e.message,errors,failedRequests},null,2));throw e;}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

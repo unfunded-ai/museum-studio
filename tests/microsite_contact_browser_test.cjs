@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+if(!process.env.MICROSITE_QA_FIXTURE)throw Error('Set MICROSITE_QA_FIXTURE to the disposable local fixture JSON');
+const fixture=JSON.parse(fs.readFileSync(process.env.MICROSITE_QA_FIXTURE,'utf8').replace(/^\uFEFF/,''));
+assert.equal(fixture.origin,'http://127.0.0.1:8919');const origin=fixture.origin;
+const out=path.resolve(__dirname,'../docs/microsite-evidence/contact-public');fs.mkdirSync(out,{recursive:true});
+(async()=>{const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});const errors=[],failed=[];let sent=false;
+try{const owner=await browser.newContext({viewport:{width:1440,height:1000}}),page=await owner.newPage();
+page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failed.push(r.url()));
+await page.goto(origin+'/?page=login');await page.locator('input[name="email"]').fill(fixture.artist.email);await page.locator('input[name="password"]').fill(fixture.artist.password);await Promise.all([page.waitForURL(u=>u.searchParams.get('page')!=='login'),page.getByRole('button',{name:/sign in/i}).click()]);
+await page.goto(origin+'/?page=microsite&screen=home');const boot=await page.locator('#microsite-editor-data').evaluate(el=>JSON.parse(el.textContent));
+let slug=boot?.site?.slug;if(!slug){const preview=await page.getByRole('link',{name:'Preview your website',exact:true}).getAttribute('href');slug=new URL(preview,origin).searchParams.get('site');}assert.ok(slug);
+const visitor=await browser.newContext({viewport:{width:1440,height:1000}}),publicPage=await visitor.newPage();publicPage.on('pageerror',e=>errors.push(e.message));publicPage.on('requestfailed',r=>failed.push(r.url()));
+await publicPage.goto(origin+'/?page=microsite-public&site='+slug+'&site_page=contact');const form=publicPage.locator('.artist-contact-form');await form.waitFor();
+const stamp=Date.now();const message='Local microsite general contact QA '+stamp+' — please keep this synthetic message in the disposable fixture.';
+await form.locator('[name="name"]').fill('Microsite QA Collector');await form.locator('[name="email"]').fill('microsite-contact-'+stamp+'@example.test');await form.locator('[name="message"]').fill(message);await publicPage.waitForTimeout(2100);
+await Promise.all([publicPage.waitForNavigation(),form.getByRole('button',{name:'Send message',exact:true}).click()]);assert.ok((await publicPage.locator('body').innerText()).includes('Your message reached the studio.'));sent=true;
+await publicPage.screenshot({path:path.join(out,'contact-sent-1440.png'),fullPage:true});await publicPage.setViewportSize({width:390,height:844});await publicPage.screenshot({path:path.join(out,'contact-sent-390.png'),fullPage:true});assert.ok(await publicPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await page.goto(origin+'/?page=contacts&view=messages');const row=page.locator('.inquiry-row').filter({hasText:message});assert.equal(await row.count(),1);await Promise.all([page.waitForNavigation(),row.getByRole('button').click()]);assert.ok((await page.locator('.inquiry-detail').innerText()).includes(message));assert.ok((await page.locator('.inquiry-detail').innerText()).includes('Microsite QA Collector'));await page.screenshot({path:path.join(out,'people-message-1440.png'),fullPage:true});
+await publicPage.goto(origin+'/?page=microsite-public&site='+slug+'&site_page=work');const first=publicPage.locator('.gallery-work').first();const artwork=await first.count()?await first.getAttribute('href'):null;
+if(artwork){await publicPage.goto(new URL(artwork,origin).href);await publicPage.locator('[data-inquiry-toggle]').first().click();assert.ok(await publicPage.locator('#artwork-inquiry').isVisible());await publicPage.screenshot({path:path.join(out,'detail-inquiry-390.png'),fullPage:true});await publicPage.setViewportSize({width:1440,height:1000});await publicPage.screenshot({path:path.join(out,'detail-inquiry-1440.png'),fullPage:true});}
+const result={at:new Date().toISOString(),contactSaved:true,peopleMessageRead:true,duplicateCount:1,detailAvailable:!!artwork,errors,failed};fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(result,null,2));assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);console.log(JSON.stringify(result));
+}catch(e){console.error('Contact proof failed; message already sent='+sent);throw e;}finally{await browser.close();}})();

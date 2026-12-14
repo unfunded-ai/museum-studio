@@ -1,0 +1,88 @@
+const assert = require('node:assert/strict');
+const { planOrder } = require('../public/assets/catalogue-order.js');
+let checks = 0;
+const equal = (actual, expected) => { assert.deepEqual(actual, expected); checks++; };
+const refuses = fn => { assert.throws(fn); checks++; };
+const ids = ['a', 'b', 'c', 'd', 'e'];
+equal(planOrder(ids, ['d', 'b'], 'first'), ['b', 'd', 'a', 'c', 'e']);
+equal(planOrder(ids, ['b', 'd'], 'last'), ['a', 'c', 'e', 'b', 'd']);
+equal(planOrder(ids, ['b', 'd'], 'before', 'c'), ['a', 'b', 'd', 'c', 'e']);
+equal(planOrder(ids, ['b', 'd'], 'after', 'c'), ['a', 'c', 'b', 'd', 'e']);
+equal(planOrder(ids, ['b'], 'before', 'c'), ids);
+refuses(() => planOrder(ids, ids, 'last'));
+refuses(() => planOrder(ids, ids, 'first'));
+refuses(() => planOrder(['a'], ['a'], 'first'));
+equal(ids, ['a', 'b', 'c', 'd', 'e']);
+refuses(() => planOrder(ids, [], 'first'));
+refuses(() => planOrder(ids, ['b', 'b'], 'first'));
+refuses(() => planOrder(ids, ['foreign'], 'first'));
+refuses(() => planOrder(ids, ['a'], 'before', 'a'));
+refuses(() => planOrder(ids, ['a'], 'after', 'missing'));
+refuses(() => planOrder(ids, ['a'], 'position'));
+const large = Array.from({length:500}, (_, i) => String(i));
+const result = planOrder(large, ['499', '490'], 'before', '200');
+equal(result.slice(200, 203), ['490', '499', '200']);
+equal(new Set(result).size, 500);
+equal(result.filter(id => id !== '490' && id !== '499'), large.filter(id => id !== '490' && id !== '499'));
+// Run the actual catalogue input handler against small DOM fixtures.
+const fs = require('node:fs');
+const vm = require('node:vm');
+const core = fs.readFileSync(require('node:path').join(__dirname, '../public/assets/app-core.js'), 'utf8');
+const start = core.indexOf("document.querySelectorAll('[data-works-sort]').forEach");
+const handlerSource = core.slice(start, core.indexOf('\n})();', start));
+function searchResults(query, studio = true) {
+  const records = ['quiet 498 oil', 'loud 497 bronze', 'blue 496 ink', 'other 100 oil'];
+  const rows = records.map(text => ({dataset:{workSearch:text},hidden:false,classList:{toggle(_,hidden){rows[records.indexOf(text)].hidden=hidden;}}}));
+  let onInput;
+  const container = {querySelectorAll:()=>rows};
+  const document = {body:{classList:{contains:()=>studio}},querySelectorAll:()=>[container],querySelector:()=>({addEventListener(_,handler){onInput=handler;}})};
+  vm.runInNewContext(handlerSource,{document,studioReorder:()=>{}});
+  onInput({target:{value:query}});
+  return rows.filter(row=>!row.hidden).map(row=>row.dataset.workSearch);
+}
+equal(searchResults('498, 497, 496'), ['quiet 498 oil','loud 497 bronze','blue 496 ink']);
+equal(searchResults(' 498, , BLUE, 498, '), ['quiet 498 oil','blue 496 ink']);
+equal(searchResults('quiet 498'), ['quiet 498 oil']);
+equal(searchResults('bronze, ink'), ['loud 497 bronze','blue 496 ink']);
+equal(searchResults('missing, 497'), ['loud 497 bronze']);
+equal(searchResults('missing'), []);
+equal(searchResults(', ,').length, 4);
+equal(searchResults('').length, 4);
+equal(searchResults('498, 497', false), []);
+// Execute the real visibility function before and after app.js adds its wrapper.
+const orderingSource = fs.readFileSync(require('node:path').join(__dirname, '../public/assets/catalogue-order.js'), 'utf8');
+const visibilityStart = orderingSource.indexOf('    function updateMainSave()');
+const visibilitySource = orderingSource.slice(visibilityStart, orderingSource.indexOf('    function toggle()', visibilityStart));
+let wrapper = null;
+const saveButton = { hidden: false, closest: () => wrapper };
+const visibilityForm = { dataset: { orderChanged: 'false' } };
+const visibilityArrange = { open: false };
+const visibilityContext = { mainSave: saveButton, form: visibilityForm, arrange: visibilityArrange };
+const updateVisibility = () => vm.runInNewContext(visibilitySource + '\nupdateMainSave();', visibilityContext);
+updateVisibility(); equal(saveButton.hidden, true);
+wrapper = { hidden: false };
+visibilityForm.dataset.orderChanged = 'true';
+updateVisibility(); equal([saveButton.hidden, wrapper.hidden], [false, false]);
+visibilityArrange.open = true;
+updateVisibility(); equal([saveButton.hidden, wrapper.hidden], [true, true]);
+visibilityArrange.open = false;
+updateVisibility(); equal([saveButton.hidden, wrapper.hidden], [false, false]);
+visibilityForm.dataset.orderChanged = 'false';
+updateVisibility(); equal([saveButton.hidden, wrapper.hidden], [true, true]);
+// Keyboard selection must toggle once, never start the row reorder handler.
+let keyboardHandler, keyboardClicks = 0;
+const input = {addEventListener: (_, handler) => {keyboardHandler=handler;}, click: () => {keyboardClicks++;}};
+const keyStart=orderingSource.indexOf("      input.addEventListener('keydown'");
+const keyEnd=orderingSource.indexOf("      link.addEventListener('keydown'",keyStart);
+vm.runInNewContext(orderingSource.slice(keyStart,keyEnd),{input});
+function keyCheck(properties) {
+  let stopped=false,prevented=false;
+  keyboardHandler({...properties,stopPropagation(){stopped=true;},preventDefault(){prevented=true;}});
+  return {clicks:keyboardClicks,stopped,prevented};
+}
+equal(keyCheck({key:' '}),{clicks:1,stopped:true,prevented:true});
+equal(keyCheck({key:'Enter'}),{clicks:2,stopped:true,prevented:true});
+equal(keyCheck({code:'Space',repeat:true}),{clicks:2,stopped:true,prevented:true});
+equal(keyCheck({key:' ',ctrlKey:true}),{clicks:2,stopped:true,prevented:false});
+equal(keyCheck({key:'Tab'}),{clicks:2,stopped:true,prevented:false});
+console.log(`${checks} catalogue placement/search checks passed.`);

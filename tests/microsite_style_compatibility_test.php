@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+define('STUDIO_OPS', true);
+require __DIR__.'/../public/app/microsite_data.php';
+require __DIR__.'/../public/app/microsite_design.php';
+function check(bool $ok,string $label):void {if(!$ok)throw new RuntimeException($label);echo "PASS: $label\n";}
+$pdo=new PDO('sqlite::memory:',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+microsite_ensure_schema($pdo);
+$legacy=microsite_normalize_snapshot(microsite_default_draft());
+unset($legacy['settings']['design_style'],$legacy['settings']['menu_font']);
+$legacy['settings']=array_replace($legacy['settings'],['palette'=>'charcoal','navigation_alignment'=>'center','heading_font'=>'Newsreader','body_font'=>'Inter','menu_size'=>'larger']);
+$legacy['pages']['about']['root']['props']['layout']='black';
+$raw=json_encode($legacy,JSON_THROW_ON_ERROR);
+$pdo->prepare('INSERT INTO microsite_sites(studio_id,slug,revision,draft_json,published_json,is_online,created_at,updated_at) VALUES(1,?,7,?,?,1,?,?)')->execute(['legacy-artist',$raw,$raw,'before','before']);
+$pdo->prepare('INSERT INTO microsite_versions(studio_id,revision,snapshot_json,published_by,created_at) VALUES(1,7,?,11,?)')->execute([$raw,'before']);
+$site=microsite_get($pdo,1);
+check($site['draft']['settings']['design_style']==='nocturne'&&$site['published']['settings']['menu_font']==='heading','existing centered charcoal website retains its serif menu and dark design');
+$tokens=microsite_design_tokens($site['published']['settings']);
+check($tokens['--artist-menu-font']==='Newsreader'&&$tokens['--artist-menu-size']==='calc(20px + 3px)','legacy centered charcoal menu retains its exact font and size');
+check($site['draft']['pages']===$legacy['pages']&&$site['draft']['navigation']===$legacy['navigation'],'compatibility preserves page content, arrangements and navigation');
+$row=$pdo->query('SELECT * FROM microsite_sites WHERE studio_id=1')->fetch();
+check($row['draft_json']===$raw&&$row['published_json']===$raw&&(int)$row['revision']===7&&$row['updated_at']==='before'&&(int)$row['is_online']===1,'reading an existing website does not rewrite draft, publication, revision or online state');
+check($pdo->query('SELECT snapshot_json FROM microsite_versions')->fetchColumn()===$raw,'compatibility leaves publication history byte-exact');
+$light=$legacy;$light['settings']['palette']='white';$light['settings']['navigation_alignment']='left';
+$light=microsite_normalize_snapshot($light);
+check($light['settings']['design_style']==='classic'&&$light['settings']['menu_font']==='body'&&$light['pages']['about']['root']['props']['layout']==='black','a column page layout cannot turn an existing customized light site dark');
+$explicit=$legacy;$explicit['settings']['design_style']='editorial';$explicit['settings']['menu_font']='body';
+$explicit=microsite_normalize_snapshot($explicit);
+check($explicit['settings']['design_style']==='editorial'&&$explicit['settings']['menu_font']==='body','explicit saved design and menu choices override legacy inference');
+$warm=$legacy;$warm['settings']['palette']='paper';$warm['settings']['heading_font']='DM Sans';
+check(microsite_normalize_snapshot($warm)['settings']['design_style']==='panorama','existing warm-paper sans-serif design retains its treatment');
+$fresh=microsite_default_draft();
+foreach(microsite_design_presets()['classic']['settings'] as $key=>$value)check($fresh['settings'][$key]===$value,'new website matches Original gallery: '.$key);

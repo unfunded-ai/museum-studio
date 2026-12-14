@@ -1,0 +1,43 @@
+/* A lookbook is a US Letter sheet (A4 outside the Letter countries), scaled as a whole on smaller screens. */
+.lookbook-shell.is-landscape{--lb-w:1056px;--lb-h:816px}
+.lookbook-shell.is-portrait{--lb-w:816px;--lb-h:1056px}
+.lookbook-shell .lookbook-page{
+  box-sizing:border-box;
+  width:var(--lb-w);
+  height:var(--lb-h);
+  max-width:none;
+  aspect-ratio:auto;
+  padding:38px 46px 30px;
+  zoom:var(--lb-scale,1);
+}
+.lookbook-shell .lookbook-work-body{grid-template-columns:1.18fr .82fr;gap:44px}
+.lookbook-shell.is-portrait .lookbook-work-body{
+  display:grid;
+  grid-template-columns:1fr;
+  grid-template-rows:minmax(0,1fr) auto;
+  width:100%;
+  gap:26px;
+}
+.lookbook-shell .lookbook-work-image{align-items:center;min-width:0}
+.lookbook-shell.is-portrait .lookbook-work-image{height:100%;aspect-ratio:auto}
+.lookbook-shell .lookbook-work-image img{object-fit:contain;object-position:center center}
+.lookbook-shell .lookbook-work-copy{overflow-wrap:anywhere}
+.lookbook-cover-title{font:300 30px/1.18 'Newsreader',Georgia,serif;max-width:24ch;margin:18px 0 0;overflow-wrap:anywhere;color:#1a1a19}
+.lookbook-sample-note{font:500 12px/1.4 Inter,sans-serif;color:#735222;border:1px solid #d8c5a8;background:#fff8ed;padding:8px 12px;margin:0 0 18px}
+@page lookbook-landscape{size:11in 8.5in;margin:0}
+@page lookbook-portrait{size:8.5in 11in;margin:0}
+@media print{
+  .lookbook-shell .lookbook-page.is-sample{display:none}
+  .lookbook-shell.is-landscape .lookbook-page{page:lookbook-landscape}
+  .lookbook-shell.is-portrait .lookbook-page{page:lookbook-portrait}
+  .lookbook-shell .lookbook-page{zoom:1;margin:0;break-inside:avoid}
+}
+/* A4 studios: every country except the United States, Canada, Mexico and the other Letter countries (owner decision, 14 October 2026). */
+.lookbook-shell.is-a4.is-landscape{--lb-w:1123px;--lb-h:794px}
+.lookbook-shell.is-a4.is-portrait{--lb-w:794px;--lb-h:1123px}
+@page lookbook-landscape-a4{size:A4 landscape;margin:0}
+@page lookbook-portrait-a4{size:A4 portrait;margin:0}
+@media print{
+  .lookbook-shell.is-a4.is-landscape .lookbook-page{page:lookbook-landscape-a4}
+  .lookbook-shell.is-a4.is-portrait .lookbook-page{page:lookbook-portrait-a4}
+}

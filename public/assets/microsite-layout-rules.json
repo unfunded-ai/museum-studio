@@ -1,0 +1,183 @@
+{
+  "classic": {
+    "text_align": "left",
+    "text_quote_align": "center",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "editorial": {
+    "text_align": "left",
+    "text_layout": "wide",
+    "position": "right",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "showcase": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "folio": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "journal": {
+    "text_align": "left",
+    "text_layout": "columns",
+    "quote_layout": "wide",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "panorama": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "home-letterbox": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "home-story": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "home-editorial": {
+    "text_align": "left",
+    "text_layout": "columns",
+    "quote_layout": "wide",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "left"
+  },
+  "black": {
+    "text_align": "left",
+    "text_quote_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "about-diptych": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "about-portrait": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "about-staggered": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "alternate-right",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "exhibitions-opening": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "exhibitions-ledger": {
+    "text_align": "left",
+    "text_layout": "columns",
+    "quote_layout": "wide",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "contact-letterbox": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "about-notes": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "exhibitions-journal": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "quote_layout": "wide",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "rowan-home": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "rowan-about": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "left"
+  },
+  "rowan-exhibitions": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "left"
+  },
+  "rowan-press": {
+    "text_align": "left",
+    "text_layout": "reading",
+    "position": "left",
+    "image_width": 100,
+    "image_align": "left"
+  },
+  "rowan-contact": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "panorama-home": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  },
+  "panorama-exhibitions": {
+    "text_align": "center",
+    "text_layout": "reading",
+    "position": "above",
+    "image_width": 100,
+    "image_align": "center"
+  }
+}

@@ -1,0 +1,13 @@
+# Museum.Studio: clean website addresses (/work, /about, /work/my-painting).
+# Any address that is not a real file or folder is answered by index.php, the front door.
+# /studio/ is a real folder, so the studio is not affected.
+#
+# nginx needs no .htaccess. Put this in the server block instead, and set
+# 'app' => ['clean_urls' => true] in app/config.local.php:
+#     location / { try_files $uri $uri/ /index.php?$query_string; }
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+</IfModule>

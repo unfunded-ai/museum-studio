@@ -1,0 +1,8 @@
+Product ID [Non Editable],Variant ID [Non Editable],Product Type [Non Editable],Product Page,Product URL,Title,Description,SKU,Option Name 1,Option Value 1,Option Name 2,Option Value 2,Option Name 3,Option Value 3,Price,Sale Price,On Sale,Stock,Categories,Tags,Weight,Length,Width,Height,Visible,Hosted Image URLs
+,,PHYSICAL,,lemons,Lemons,"<p>Praesent laoreet ornare ligula, ac accumsan turpis sagittis at. Integer auctor egestas eleifend. Etiam luctus mattis justo, vitae fermentum libero euismod lacinia. Proin at consequat risus. Praesent sollicitudin vestibulum felis, ut sodales enim.</p>",SQ3723082,,,,,,,10,7,Yes,Unlimited,Sour Stuff,Pickled,1,0,0,0,No,
+,,PHYSICAL,,beets,Pickled Things,"<p>Praesent laoreet ornare ligula, ac accumsan turpis sagittis at. Integer auctor egestas eleifend. Etiam luctus mattis justo, vitae fermentum libero euismod lacinia. Proin at consequat risus. Praesent sollicitudin vestibulum felis, ut sodales enim.</p>",SQ9935510,Flavor,Beets,Size,Small,,,10,7,No,3,"Brines, Beets, Pickles",Pickled,1,0,0,0,No,
+,,,,,,,SQ9935511,Flavor,Beets,Size,Large,,,19.99,15,No,2,,,1,0,0,0,,
+,,,,,,,SQ1420412,Flavor,Caperberries,Size,Small,,,10,7,No,3,,,1,0,0,0,,
+,,,,,,,SQ1420413,Flavor,Caperberries,Size,Large,,,19.99,15,No,2,,,1,0,0,0,,
+,,,,,,,SQ9756477,Flavor,Kimchi,Size,Small,,,10,7,No,3,,,1,0,0,0,,
+,,,,,,,SQ9756478,Flavor,Kimchi,Size,Large,,,19.99,15,No,3,,,1,0,0,0,,

@@ -1,0 +1,11 @@
+# Settings and data written by the app or the tests on a running copy.
+/public/app/config.local.php
+/public/app/config.inbound.php
+/museum-studio-data/
+/public/uploads/*
+!/public/uploads/.htaccess
+node_modules/
+__pycache__/
+/var/
+/public/setup-code.php
+/dist/

@@ -1,0 +1,11 @@
+.shipping-label-page{background:#eee!important;color:#000;font-family:Arial,sans-serif;margin:0;padding:24px;}
+.label-tools{max-width:576px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;}
+.label-tools p{width:100%;margin:0;font-size:14px;line-height:1.5;}
+.shipping-address-label{box-sizing:border-box;width:6in;min-height:4in;background:#fff;border:2px solid #000;margin:auto;padding:24px;overflow-wrap:anywhere;}
+.shipping-address-label h1,.shipping-address-label h2{font:700 13px Arial,sans-serif;text-transform:uppercase;letter-spacing:2px;margin:0 0 10px;color:#000;}
+.label-from{font-size:15px;line-height:1.35;padding-bottom:18px;border-bottom:2px solid #000;}
+.label-to{padding-top:20px;font-size:26px;line-height:1.3;font-weight:700;}
+.label-incomplete{font-weight:bold;border-top:2px solid #000;padding-top:10px;}
+@media(max-width:640px){.shipping-label-page{padding:16px}.shipping-address-label{width:100%;}.label-to{font-size:24px}}
+@page{size:letter;margin:0.5in;}
+@media print{.shipping-label-page{background:#fff!important;padding:0!important;margin:0!important;}.label-tools{display:none!important}.shipping-address-label{width:6in;margin:0;break-inside:avoid;box-shadow:none;}.label-to{font-size:26px}}

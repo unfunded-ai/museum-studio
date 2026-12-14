@@ -1,0 +1,42 @@
+/* The commission journal (issue #693, mockup v5). The buyer's private page.
+   Fonts, sizes and colors come from the artist's own website design, light
+   version only (commission_journal_design() sets the variables on <body>). */
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+.cj-body{--cj-bg:var(--gallery-background,#fff);--cj-text:var(--gallery-text,#171716);--cj-muted:var(--artist-muted,#6b665e);--cj-line:var(--artist-line,#ddd8d1);--cj-heading:var(--gallery-heading,Georgia,serif);--cj-font:var(--gallery-body,Inter,Helvetica,Arial,sans-serif);--cj-name:var(--artist-name-font,var(--cj-heading));
+  background:var(--cj-bg);color:var(--cj-text);font-family:var(--cj-font),Helvetica,Arial,sans-serif;font-size:var(--artist-body-size,15px);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.cj-wrap{max-width:1040px;margin:0 auto;padding:0 40px}
+.cj-header{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:69px;padding:28px 0 24px;border-bottom:1px solid var(--cj-line)}
+.cj-name{margin:0;font-family:var(--cj-name),Georgia,serif;font-size:var(--artist-brand-size,26px);font-weight:400;line-height:1.3;letter-spacing:-.025em;color:var(--cj-text)}
+.cj-label{font-size:11px;font-weight:400;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:var(--cj-muted)}
+.cj-intro{max-width:720px;margin:72px auto 64px;text-align:center}
+.cj-intro .cj-label{display:block;margin-bottom:18px}
+.cj-intro h1{margin:0 0 18px;font-family:var(--cj-heading),Georgia,serif;font-size:clamp(40px,5vw,56px);font-weight:400;line-height:1.08;letter-spacing:-.035em;overflow-wrap:anywhere}
+.cj-meta{margin:0;font-size:15px;line-height:1.7;color:var(--cj-muted)}
+.cj-waiting{margin:0 auto 72px;padding-top:40px;border-top:1px solid var(--cj-line);text-align:center;font-size:15px;line-height:1.7;color:var(--cj-muted)}
+.cj-entry{padding:56px 0 64px;border-top:1px solid var(--cj-line);scroll-margin-top:24px}
+.cj-entry>.cj-label{display:block;margin-bottom:26px;text-align:center}
+.cj-entry p{max-width:660px;margin:0 auto 18px;font-family:var(--cj-heading),Georgia,serif;font-size:21px;font-weight:400;line-height:1.6;letter-spacing:-.005em;color:var(--cj-text);overflow-wrap:anywhere}
+.cj-entry p:last-child{margin-bottom:0}
+/* Photos are never cropped. Side by side: rows of two of equal height, each photo its own shape (each grows by its width over its height). */
+.cj-gallery{margin-top:34px}
+.cj-row{display:flex;gap:16px;margin-top:16px}
+.cj-row:first-child{margin-top:0}
+.cj-row figure{margin:0;min-width:0}
+.cj-row img,.cj-stack img{display:block;width:100%;height:auto;background:#f4f2ef}
+.cj-stack{margin-top:34px}
+.cj-stack img+img{margin-top:16px}
+.cj-private{margin:0 0 40px;text-align:center;font-size:12px;color:var(--cj-muted)}
+.cj-footer{display:flex;justify-content:space-between;gap:24px;padding:26px 0 44px;border-top:1px solid var(--cj-line);font-size:12px;color:var(--cj-muted)}
+@media(max-width:560px){
+  .cj-wrap{padding:0 20px}
+  .cj-header{padding:22px 0 20px}
+  .cj-name{font-size:min(var(--artist-brand-size,22px),22px)}
+  .cj-intro{margin:48px auto 44px}
+  .cj-entry{padding:40px 0 44px}
+  .cj-entry p{font-size:18px}
+  .cj-row{gap:10px;margin-top:10px}
+  .cj-stack img+img{margin-top:10px}
+  .cj-footer{flex-direction:column;gap:6px}
+}
