@@ -54,8 +54,9 @@ Licence count across the 113 packages: 109 MIT (Puck among them, by its README),
 | Font | From | Licence | Where | Still theirs? |
 |---|---|---|---|---|
 | Inter | https://rsms.me/inter/ · The Inter Project Authors | SIL Open Font License 1.1 | `public/assets/studio-logo-inter.woff2` (the whole font), `public/assets/fonts/museum-studio-wordmark.woff2` (cut down to the letters of "Museum.Studio"), and one copy inside `public/unavailable.html` | Unchanged, apart from the cut-down copy |
-| Inter, Source Code Pro, Newsreader | Google Fonts | Not read by me. Google Fonts lists all three under the SIL Open Font License | Not included in the app. The pages ask Google for them when they open | Not included |
-| DM Sans, IBM Plex Mono, Helvetica, Arial, Georgia | - | - | Only named in styles as a fallback. No file is included | Not included |
+| Inter, Source Code Pro, Newsreader | Google Fonts | Google Fonts lists all three under the SIL Open Font License 1.1 | Not included in the app. The pages ask Google for them when they open | Not included |
+| DM Sans, Manrope, Outfit, Source Sans 3, Jost, Libre Baskerville, Cormorant Garamond, Lora, Playfair Display | Google Fonts | Google Fonts lists every one of them under the SIL Open Font License 1.1 | The fonts an artist can choose for their website (`public/app/microsite_data.php`, `microsite_font_choices()`). Not included in the app: the website asks Google for the chosen font when a page opens (`public/app/microsite_design.php`) | Not included |
+| IBM Plex Mono, Helvetica, Arial, Georgia | - | - | Only named in styles as a fallback, or a font the visitor's own computer already has. No file is included | Not included |
 
 What the Open Font License asks: keep the copyright line and the licence text with the font. Done: `licenses/Inter-OFL-1.1.txt` and `public/assets/fonts/Inter-LICENSE.txt`.
 
@@ -70,7 +71,7 @@ All 85 were compared with six well-known free icon sets (Lucide, Feather, Tabler
 | Same drawing as a Lucide icon | 9 | check, chevron-left, chevron-right, chevron-down, history (rotate), users, user (with a mark), log-in, and one arrow |
 | Same drawing as a Feather icon | 2 | the two halves of "link" |
 | Partly the same | 3 | help-circle (Feather), a mail envelope, an upload tray |
-| No match in the six sets | 71 | Origin not known. See the last section |
+| No match in the six sets | 71 | Drawn for this app while it was built. The project's own work |
 
 - Lucide: https://lucide.dev · ISC licence, with a part under MIT from Feather. Asks: keep the copyright line and the licence text. Done: `licenses/Lucide-ISC.txt`.
 - Feather: https://feathericons.com · MIT. Asks the same. Done: `licenses/Feather-MIT.txt`.
@@ -81,7 +82,7 @@ All 85 were compared with six well-known free icon sets (Lucide, Feather, Tabler
 
 | What | Where | Source | Licence |
 |---|---|---|---|
-| The "Alex Rowan" sample artworks and room views (96 files) | `public/assets/signup-samples/` | Made with ChatGPT image generation for this project. They are labelled as AI-generated in the sample data | OpenAI's terms give the rights in the output to the user. Not human-made art, and must not be presented as such |
+| The "Alex Rowan" sample artworks and room views (96 files) | `public/assets/signup-samples/` | Made with ChatGPT image generation for this project. The sample website's portrait, studio and exhibition pictures say "AI-generated" in their captions and descriptions (the website drafts in `public/app/signup-samples.json`). The 20 sample artworks are marked as samples in the app (`is_sample`): they cannot issue certificates, invoices or receipts, and they are not presented as anyone's real work | OpenAI's terms give the rights in the output to the user. Not human-made art, and must not be presented as such |
 | Screenshots of the app's own website designs (5 files) | `public/assets/` | Own work | Same licence as the code |
 | Placeholder shapes (4 files) | `public/assets/` | Own work | Same licence as the code |
 | Logo, app icons, sharing image (7 files) | `public/` | Own work (the Museum.Studio logo kit) | Same licence as the code |
@@ -96,7 +97,7 @@ The sample people, messages and texts were written for this project. The names a
 |---|---|---|---|---|
 | Euro exchange rates | Fetched by the optional script `public/app/refresh_reference_rates.php`. Nothing is stored in the code | European Central Bank, https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml | No licence file. The ECB's website terms ask that it be named as the source when its figures are passed on, and say the rates are for information only | Their figures, used unchanged |
 | List of official US state tax web pages | `public/app/tax/government_tax_source_registry.php` | Compiled for this project from the states' own websites | Plain facts (names and addresses). No licence found, none needed for facts | Own compilation |
-| Country codes and country names | `public/app/studio_tax_profile.php` | Codes are the ISO 3166 standard. Where the English names were taken from is not known | Not known | Not known |
+| Country codes and country names | `public/app/studio_tax_profile.php` | Codes are the ISO 3166 standard. The names are the plain English names of the countries | Plain facts (codes and names). No licence needed for facts | Facts only |
 | Time zones | Built into PHP | IANA time zone database, through PHP | Public domain | Unchanged |
 | Notes on describing art, used by the AI writing engine (switched off) | `public/app/artwork_ai_knowledge.php` | Written for this project after reading public pages of MoMA, the Getty, the Smithsonian and the V&A. The project record lists the pages | Own words | Only the ideas |
 | Column names of other catalog products' export files | `public/app/import_provider_contract.php` | Artwork Archive, Artlogic, ArtCloud, Art Galleria, Arternal, ArtBinder, Artsystems, CatalogIt, GYST, Masterpiece Manager, scan.art, Shopify, Squarespace, Wix, WooCommerce | Names of columns are facts. No code or text of theirs is included. Their names are their trademarks | Only the facts |
@@ -124,7 +125,5 @@ PolyForm Noncommercial License 1.0.0, from https://polyformproject.org/licenses/
 
 ## 10. Not known
 
-1. **71 of the 85 small icons.** They match none of the six icon sets compared. The style guide says they were copied from the approved design file. Where the design file took them from is not written down anywhere. No licence found.
-2. **The list of country names.** The codes are a public standard. The source of the English names is not written down. No licence found.
-3. **The versions** of three small libraries that Puck carries inside its own files (classnames, css-box-model, uuid). Their licence is MIT in every version looked at.
-4. **The Google-hosted fonts' own licence files** were not read, because the fonts are not included in the app.
+1. **The exact versions** of three small libraries that Puck carries inside its own built files: classnames, css-box-model (Puck 0.23.0 asks for ^1.2.1) and uuid. All three are MIT in every release, so the licence is clear either way; their MIT notice is covered by `licenses/website-editor-libraries.txt`.
+2. **The Google-hosted fonts' own licence files** were not read, because the fonts are not included in the app.

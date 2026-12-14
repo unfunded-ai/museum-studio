@@ -17,9 +17,9 @@ You do not need an account with anyone else. Nothing is sent to us.
 
 ## Set it up
 
-Give it half an hour the first time.
+Allow about an hour the first time.
 
-1. **Download** `museum-studio.zip` and unzip it on your computer.
+1. **Download** [`museum-studio.zip`](https://github.com/boing-land/museum-studio/releases/latest/download/museum-studio.zip) and unzip it on your computer.
 2. **Create a database.** In your web host's control panel, make a new, empty database and a database user for it. Write down three things: the database name, the user and the password.
 3. **Upload.** Put everything that is inside the `website` folder into your website's folder at your web host. That folder is often called `public_html` or `htdocs`. Hidden files must come along too, above all the one named `.htaccess`. If you do not see it, switch on "show hidden files" in your file manager.
 4. **Open `yourname.com/studio`** in your browser. The setup screen appears.

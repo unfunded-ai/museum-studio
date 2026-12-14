@@ -111,7 +111,7 @@ Every file below ships with Museum.Studio. Each needs a known source and a licen
 | `public/assets/site-designs/nocturne.png` | Screenshots of the app's website designs | Own work · same license as the code (LICENSE) (check they show no third-party art) |
 | `public/assets/site-designs/panorama.png` | Screenshots of the app's website designs | Own work · same license as the code (LICENSE) (check they show no third-party art) |
 | `public/assets/site-designs/rowan.png` | Screenshots of the app's website designs | Own work · same license as the code (LICENSE) (check they show no third-party art) |
-| `public/assets/studio-logo-inter.woff2` | Inter, cut down to the letters of the logo | SIL Open Font License 1.1 (Inter, The Inter Project Authors) · licence text in `public/assets/fonts/Inter-LICENSE.txt` |
+| `public/assets/studio-logo-inter.woff2` | Inter, the whole font (2,852 characters), used by the studio's layout and error pages. The cut-down copy with only the logo's 11 letters is `public/assets/fonts/museum-studio-wordmark.woff2` | SIL Open Font License 1.1 (Inter, The Inter Project Authors) · licence text in `public/assets/fonts/Inter-LICENSE.txt` |
 | `public/favicon.ico` | App icon / sharing image | Own work (Museum.Studio logo) · same license as the code (LICENSE) |
 | `public/icon-192.png` | App icon / sharing image | Own work (Museum.Studio logo) · same license as the code (LICENSE) |
 | `public/icon-512.png` | App icon / sharing image | Own work (Museum.Studio logo) · same license as the code (LICENSE) |
