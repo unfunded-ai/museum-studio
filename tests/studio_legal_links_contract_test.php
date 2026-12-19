@@ -16,7 +16,7 @@ legal_links_contract(substr_count($index, "'opensource.free', 'Free for artists'
 legal_links_contract(!str_contains($index, 'MIT License'), 'The app is not MIT licensed.');
 legal_links_contract(!str_contains($index, 'museum.studio/terms') && !str_contains($index, 'museum.studio/privacy'), 'No links to old terms or privacy pages.');
 $license = (string) file_get_contents(dirname(__DIR__) . '/LICENSE');
-legal_links_contract(str_starts_with($license, "Required Notice: Copyright (c) 2026 boing.land (https://boing.land)\n"), 'LICENSE must start with the boing.land Required Notice.');
+legal_links_contract(str_starts_with($license, "Required Notice: Copyright (c) 2026 unfunded.ai (https://unfunded.ai)\n"), 'LICENSE must start with the unfunded.ai Required Notice.');
 legal_links_contract(str_contains($license, 'Additional permission: artists may use Museum.Studio free of charge to show and sell their own artwork.'), 'LICENSE must carry the artists additional permission.');
 legal_links_contract(str_contains($license, '# PolyForm Noncommercial License 1.0.0'), 'LICENSE must carry the PolyForm Noncommercial 1.0.0 text.');
 legal_links_contract(str_contains($index, 'class="sidebar-legal"'), 'CMS legal links need a quiet sidebar-footer treatment.');
