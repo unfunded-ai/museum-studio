@@ -30,7 +30,7 @@ expect_launch_email(str_contains($email['html'], 'Mara &lt;Vostrik&gt;') && str_
 expect_launch_email(!str_contains($email['html'], '{{') && !str_contains($email['html'], '<Vostrik>'), 'The delivered design must have no unresolved fields or unescaped artist markup.');
 expect_launch_email(str_contains($email['html'], 'Set a new<br>password.') && str_contains($email['html'], 'token=example'), 'Preserve the approved heading and usable reset link.');
 expect_launch_email(mail_from_address() === 'noreply@localhost.localdomain', 'The software author\'s own museum.studio sender setting must fall back to the install\'s own no-reply sender, never a company address.');
-expect_launch_email(!str_contains($email['html'], 'tell us') && !str_contains($email['html'], 'This wasn') && !str_contains($email['html'], 'All rights reserved'), 'A self-hosted copy has no support desk: the reset email must not ask the artist to tell us, and its footer is the boing.land line only.');
+expect_launch_email(!str_contains($email['html'], 'tell us') && !str_contains($email['html'], 'This wasn') && !str_contains($email['html'], 'All rights reserved'), 'A self-hosted copy has no support desk: the reset email must not ask the artist to tell us, and its footer is the unfunded.ai line only.');
 expect_launch_email(!preg_match('/\[TEST\]|100 Sample Street/i', $email['text'] . $email['html']), 'Account mail must not contain a test label or postal address.');
 // The request time is the studio's own time, UTC when the studio has none or an invalid one.
 $stamp = static fn(int $studioId): string => password_reset_request_time($studioId);

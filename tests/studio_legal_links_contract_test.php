@@ -9,9 +9,9 @@ function legal_links_contract(bool $condition, string $message): void
     if (!$condition) throw new RuntimeException($message);
 }
 
-// The public version has no service terms: one license link replaces them (boing.land).
-legal_links_contract(substr_count($index, 'https://boing.land/license') >= 2, 'The open-source link must be on sign in and inside the CMS shell.');
-legal_links_contract(substr_count($index, '© 2026 <a href="https://boing.land"') >= 2, 'The copyright line must be on sign in and inside the CMS shell.');
+// The public version has no service terms: one license link replaces them (unfunded.ai).
+legal_links_contract(substr_count($index, 'https://unfunded.ai/license') >= 2, 'The open-source link must be on sign in and inside the CMS shell.');
+legal_links_contract(substr_count($index, '© 2026 <a href="https://unfunded.ai"') >= 2, 'The copyright line must be on sign in and inside the CMS shell.');
 legal_links_contract(substr_count($index, "'opensource.free', 'Free for artists'") >= 2 && substr_count($index, "'opensource.license', 'License'") >= 2, 'The footer must say Free for artists and link License.');
 legal_links_contract(!str_contains($index, 'MIT License'), 'The app is not MIT licensed.');
 legal_links_contract(!str_contains($index, 'museum.studio/terms') && !str_contains($index, 'museum.studio/privacy'), 'No links to old terms or privacy pages.');
@@ -23,7 +23,7 @@ legal_links_contract(str_contains($index, 'class="sidebar-legal"'), 'CMS legal l
 legal_links_contract(!str_contains($index, 'Data Processing Addendum'), 'The private DPA must not be added to the CMS navigation or footer.');
 foreach (glob(dirname(__DIR__) . '/public/app/email_templates/*.html') as $mail) {
     legal_links_contract(!str_contains((string) file_get_contents($mail), 'museum.studio/terms'), basename($mail) . ' still links to the old terms.');
-    legal_links_contract(str_contains((string) file_get_contents($mail), 'https://boing.land/license'), basename($mail) . ' must carry the license link.');
+    legal_links_contract(str_contains((string) file_get_contents($mail), 'https://unfunded.ai/license'), basename($mail) . ' must carry the license link.');
 }
 
 echo "Studio legal-links contract tests passed.\n";

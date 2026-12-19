@@ -733,7 +733,7 @@ function render_login(): void
                     <button class="button button--primary button--wide" type="submit">Sign in</button>
                 </form>
                 <div class="login-account-links"><a href="<?= h(url('forgot-password')) ?>">Forgot your password?</a><a href="<?= h(studio_support_origin() . '/') ?>" target="_blank" rel="noopener noreferrer">Help</a></div>
-                <p class="login-footnote">© 2026 <a href="https://boing.land" target="_blank" rel="noopener">boing.land</a> &middot; <?= h(t('opensource.free', 'Free for artists')) ?> &middot; <a href="https://boing.land/license" target="_blank" rel="noopener"><?= h(t('opensource.license', 'License')) ?></a></p>
+                <p class="login-footnote">© 2026 <a href="https://unfunded.ai" target="_blank" rel="noopener">unfunded.ai</a> &middot; <?= h(t('opensource.free', 'Free for artists')) ?> &middot; <a href="https://unfunded.ai/license" target="_blank" rel="noopener"><?= h(t('opensource.license', 'License')) ?></a></p>
             </div>
         </section>
     </main>
@@ -1575,7 +1575,7 @@ function render_app_start(array $user, string $title, string $activePage, bool $
                 <a href="<?= h(studio_support_origin() . '/') ?>" target="_blank" rel="noopener noreferrer" class="nav-item<?= $activePage === 'support' ? ' is-active' : '' ?>"><?= icon('help') ?><span>Support</span></a>
                 <div class="sidebar-rule"></div>
                 <form method="post" action="<?= h(url('logout')) ?>"><?= csrf_field() ?><button class="nav-item nav-button" type="submit"><?= icon('logout') ?><span>Sign out</span></button></form>
-                <nav class="sidebar-legal" aria-label="<?= h(t('opensource.nav_label', 'License')) ?>"><span>© 2026 <a href="https://boing.land" target="_blank" rel="noopener">boing.land</a></span><span><?= h(t('opensource.free', 'Free for artists')) ?> · <a href="https://boing.land/license" target="_blank" rel="noopener"><?= h(t('opensource.license', 'License')) ?></a></span></nav>
+                <nav class="sidebar-legal" aria-label="<?= h(t('opensource.nav_label', 'License')) ?>"><span>© 2026 <a href="https://unfunded.ai" target="_blank" rel="noopener">unfunded.ai</a></span><span><?= h(t('opensource.free', 'Free for artists')) ?> · <a href="https://unfunded.ai/license" target="_blank" rel="noopener"><?= h(t('opensource.license', 'License')) ?></a></span></nav>
             </div>
         </aside>
         <section class="workspace">
