@@ -70,6 +70,8 @@ function studio_export_images(PDO $pdo,int $studioId,string $path):void
         if($real===false||$root===false||!str_starts_with(str_replace('\\','/',$real),rtrim(str_replace('\\','/',$root),'/').'/')||!is_file($real)){$missing[]='Work '.$row['artwork_id'].' — '.$row['title'].': '.$row['original_name'];continue;}
         $folder=$row['artwork_id'].'-'.preg_replace('/[^\pL\pN._-]+/u','-',mb_substr((string)$row['title'],0,70));
         $file=$row['id'].'-'.preg_replace('/[^\pL\pN._-]+/u','-',basename((string)$row['original_name']));
+        // (20 Dec) A name without an ending (some sample images) gets the stored file's ending, so the computer can open it.
+        if(pathinfo($file,PATHINFO_EXTENSION)===''&&($ext=strtolower(pathinfo($real,PATHINFO_EXTENSION)))!=='')$file.='.'.$ext;
         if(!$zip->addFile($real,$folder.'/'.$file))throw new RuntimeException('An image could not be added.');$count++;
     }
     $zip->addFromString('Read me.txt',"Museum.Studio artwork images\r\nImages included: $count\r\n".($missing?"Unavailable source images (not included):\r\n".implode("\r\n",$missing):'All recorded artwork images were included.'));
@@ -88,6 +90,9 @@ function studio_export_download(array $user):never
         header('Cache-Control: private, no-store');header('X-Content-Type-Options: nosniff');
         header('Content-Type: '.($kind==='images'?'application/zip':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
         header('Content-Disposition: attachment; filename="Museum.Studio-'.$kind.'-'.studio_today($sid).($kind==='images'?'.zip':'.xlsx').'"');
-        header('Content-Length: '.filesize($path));readfile($path);
+        // (20 Dec) A whole-page output buffer would hold the entire download in memory (a 40 MB images zip broke the
+        // 128 MB limit and sent an empty 500). Drop the unlimited buffers on top; the crash guard below them stays.
+        while(ob_get_level()>0){$st=ob_get_status();if((int)($st['chunk_size']??0)>0||!@ob_end_clean())break;}
+        clearstatcache(true,$path);header('Content-Length: '.filesize($path));readfile($path);
     }finally{unlink($path);}exit;
 }

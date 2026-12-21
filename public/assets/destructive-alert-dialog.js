@@ -140,7 +140,7 @@
     if (form?.hasAttribute('data-signup-sample-clear')) return {
       title: 'Remove the sample content?',
       description: [
-        `${Number(form.dataset.sampleRemovable) || 0} unchanged sample records can be removed. ${Number(form.dataset.sampleRetained) || 0} artworks will be kept because they were changed or have linked history.`,
+        (() => { const r = Number(form.dataset.sampleRemovable) || 0, k = Number(form.dataset.sampleRetained) || 0; return `${r} unchanged sample ${r === 1 ? 'record' : 'records'} can be removed. ${k} ${k === 1 ? 'artwork' : 'artworks'} will be kept because ${k === 1 ? 'it was' : 'they were'} changed or ${k === 1 ? 'has' : 'have'} linked history.`; })(),
         'This removes only sample artworks and example records that can be verified as unchanged. Edited records and anything needed by your own records are kept.',
         'Your website writing, design and photographs are kept. Links to artworks that are removed are cleared. Records from older sample sets are kept when their original content cannot be verified.',
         'You can add the original examples again from Today. Your personal content will not be replaced.'

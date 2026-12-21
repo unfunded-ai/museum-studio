@@ -727,7 +727,7 @@ function render_artwork_record(array $user, int $artworkId): void
     $advice = [];
     // Neither line blocks publishing, so each is one quiet optional line under the list.
     if (!$readiness['shippingSet']) $advice[] = t('record.steps.optional_shipping', 'Optional: add what shipping costs you on the Price tab, so what you keep is exact.');
-    if (!$readiness['captionSet'] && !$draftWaiting) $advice[] = 'There is no short caption yet. It is the line lookbooks use, and it is what a collector reads on the public page when there is no longer description.';
+    if (!$readiness['captionSet'] && !$draftWaiting) $advice[] = 'There is no short caption yet. It is the line lookbooks use, and it is what a collector reads on the public page when there is no full description.';
     $currency = (string) $artwork['currency_code'];
     $backHref = url('artworks');
     $backLabel = 'All works';

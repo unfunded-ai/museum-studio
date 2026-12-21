@@ -405,6 +405,15 @@ body.global-search-open{overflow:hidden}
   .global-search-columns{grid-template-columns:1fr}
 }
 
+/* (20 Dec) iPad upright: beside the sidebar there is no room for the studio name, the website switch and the
+   three buttons on one line (the switch landed on Preview website). The buttons move to their own line. */
+@media(min-width:721px) and (max-width:960px){
+  body.app-page.studio-purpose-enabled .topbar{flex-wrap:wrap;row-gap:12px}
+  body.app-page.studio-purpose-enabled .global-studio-identity{flex:1 1 100%}
+  body.app-page.studio-purpose-enabled .global-topbar-actions{margin-left:0;width:100%;justify-content:flex-end}
+  .global-preview-button{width:auto;min-width:0}
+}
+
 @media(max-width:720px){
   .app-page .topbar{
     min-height:116px;

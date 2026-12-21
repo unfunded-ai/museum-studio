@@ -358,6 +358,8 @@ label small { display: block; margin-top: 6px; color: var(--quiet); font-size: 1
   body.menu-open { overflow: hidden; }
   .sidebar { position: fixed; left: 0; transform: translateX(-100%); width: 248px; transition: transform .2s ease; }
   .sidebar.is-open { transform: translateX(0); }
+  /* (20 Dec) The open menu sits above the bottom tab bar and scrolls, so Settings, Support and Sign out are reachable. */
+  .sidebar.is-open { z-index: 70; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   .mobile-menu { display: inline-flex; }
   .mobile-veil { position: fixed; inset: 0; z-index: 10; display: block; visibility: hidden; background: rgba(26,26,25,.42); opacity: 0; transition: opacity .2s ease, visibility .2s ease; }
   .mobile-veil.is-open { visibility: visible; opacity: 1; }
@@ -2307,3 +2309,6 @@ textarea[data-reply-format-plain]{display:none!important}
 }
 .offer-pay-note{margin:10px 0 0;color:#6b665e;font-size:13px;line-height:1.5}
 [data-pricing-field][hidden]{display:none!important}
+/* (20 Dec) When the People page is one column (phones, iPads, small laptops), the list of people comes first
+   and the Add someone form follows it. The list was 2,700 px down on a phone. */
+@media(max-width:1439px){.people-layout:not(:has(input[name=contact_id]))>.people-list{order:-1}}   /* not on a person's own page */

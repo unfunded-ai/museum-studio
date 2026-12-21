@@ -298,3 +298,10 @@
   .studio-home-enhanced .dash-kpi{min-height:96px}
   .studio-sales-legend{flex-wrap:wrap;gap:9px 13px}
 }
+
+/* (20 Dec) A large amount like $40,000.00 always fits inside its card: the number shrinks with the card,
+   never past the usual size. */
+.studio-home-enhanced .dash-kpi{container-type:inline-size}
+.app-page .studio-home-enhanced .dash-kpi-value{font-size:min(30px,18cqw)}
+/* (20 Dec) Room between the sample content card and the Today heading below it. */
+.studio-home-enhanced > .record-panel + .dash-head{margin-top:28px}

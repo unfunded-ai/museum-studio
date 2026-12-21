@@ -920,7 +920,8 @@ document.querySelectorAll('[data-works-sort]').forEach((container) => {
     const country = input.closest('label')?.querySelector('[name="phone_country"]');
     const format = () => {
       if (country && country.value !== '+1') return;
-      const digits = input.value.replace(/\D/g, '').slice(0, 10);
+      // (20 Dec) A US number never starts with 1, so a typed or pasted country code (+1 415 ...) is dropped, not kept as the area code.
+      const digits = input.value.replace(/\D/g, '').replace(/^1/, '').slice(0, 10);
       if (digits.length <= 3) { input.value = digits; return; }
       if (digits.length <= 6) { input.value = digits.slice(0, 3) + '-' + digits.slice(3); return; }
       input.value = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
