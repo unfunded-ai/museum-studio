@@ -108,8 +108,8 @@ The sample people, messages and texts were written for this project. The names a
 |---|---|---|
 | Google Fonts | Every page of the studio and of the artist's website | The visitor's browser asks Google for the fonts |
 | PayPal | Only when the artist has connected PayPal | The order, to take payment |
-| support.museum.studio | When the artist opens Help or uses the in-app help search | The search words |
-| boing.land | Only as links (license page, credit) | Nothing |
+| support.museum.studio | When the artist opens Help, or searches in the studio. The app fetches the list of help guides and searches it on the artist's own host | Nothing. The search words stay in the studio |
+| unfunded.ai | Only as links (license page, credit) | Nothing |
 | European Central Bank | Only if the artist sets up the optional rates script | Nothing personal |
 | Resend or Postmark | Only if the artist adds a key for one of them. Otherwise email goes through the web host | The email |
 | OpenAI | Never in this version. The AI writing engine is switched off | Nothing |

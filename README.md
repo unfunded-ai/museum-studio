@@ -17,7 +17,7 @@ Free for artists to show and sell their own work. See [LICENSE](LICENSE).
 - **A web address of your own**, for example `yourname.com`. Museum.Studio becomes the website at that address. Your private studio is at `yourname.com/studio`. It can also live in a folder, for example `yourname.com/art`. Use one copy per web address.
 - **The padlock (https)** if you want to take payments. Most web hosts include it for free.
 
-You do not need an account with anyone else. Nothing is sent to us.
+Besides your web hosting you need no account with anyone. Nothing from your studio is sent to us. When you search, your copy fetches the list of help guides from our help site and looks through it on your own web host.
 
 ## Set it up
 
@@ -89,4 +89,4 @@ Copyright (c) 2026 unfunded.ai. [PolyForm Noncommercial License 1.0.0](LICENSE),
 
 ---
 
-Made at [unfunded.ai](https://unfunded.ai). Real software by one person.
+Made at [unfunded.ai](https://unfunded.ai). Real software by one person. AI writes the code: [how it is made](https://unfunded.ai/about/).
